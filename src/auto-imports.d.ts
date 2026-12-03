@@ -10,13 +10,16 @@ declare global {
   const MIGRATION_FOLDER: typeof import('./stores/useExportStore')['MIGRATION_FOLDER']
   const PLATFORM: typeof import('./utils/shared')['PLATFORM']
   const Priority: typeof import('./hooks/useApplication')['Priority']
+  const SHIOM_REPOSITORY: typeof import('./stores/useUpdateStore')['SHIOM_REPOSITORY']
   const TEST_MESSAGE: typeof import('./utils/test-tracking')['TEST_MESSAGE']
   const Timer: typeof import('./utils/timer')['Timer']
+  const UPSTREAM_REPOSITORY: typeof import('./stores/useUpdateStore')['UPSTREAM_REPOSITORY']
   const acceptHMRUpdate: typeof import('pinia')['acceptHMRUpdate']
   const asyncComputed: typeof import('@vueuse/core')['asyncComputed']
   const autoResetRef: typeof import('@vueuse/core')['autoResetRef']
   const calcDuration: typeof import('./utils/time')['calcDuration']
   const calcTotalTime: typeof import('./utils/time')['calcTotalTime']
+  const compareVersion: typeof import('./stores/useUpdateStore')['compareVersion']
   const complement: typeof import('./utils/time')['complement']
   const computed: typeof import('vue')['computed']
   const computedAsync: typeof import('@vueuse/core')['computedAsync']
@@ -413,13 +416,16 @@ declare module 'vue' {
     readonly MIGRATION_FOLDER: UnwrapRef<typeof import('./stores/useExportStore')['MIGRATION_FOLDER']>
     readonly PLATFORM: UnwrapRef<typeof import('./utils/shared')['PLATFORM']>
     readonly Priority: UnwrapRef<typeof import('./hooks/useApplication')['Priority']>
+    readonly SHIOM_REPOSITORY: UnwrapRef<typeof import('./stores/useUpdateStore')['SHIOM_REPOSITORY']>
     readonly TEST_MESSAGE: UnwrapRef<typeof import('./utils/test-tracking')['TEST_MESSAGE']>
     readonly Timer: UnwrapRef<typeof import('./utils/timer')['Timer']>
+    readonly UPSTREAM_REPOSITORY: UnwrapRef<typeof import('./stores/useUpdateStore')['UPSTREAM_REPOSITORY']>
     readonly acceptHMRUpdate: UnwrapRef<typeof import('pinia')['acceptHMRUpdate']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
     readonly autoResetRef: UnwrapRef<typeof import('@vueuse/core')['autoResetRef']>
     readonly calcDuration: UnwrapRef<typeof import('./utils/time')['calcDuration']>
     readonly calcTotalTime: UnwrapRef<typeof import('./utils/time')['calcTotalTime']>
+    readonly compareVersion: UnwrapRef<typeof import('./stores/useUpdateStore')['compareVersion']>
     readonly complement: UnwrapRef<typeof import('./utils/time')['complement']>
     readonly computed: UnwrapRef<typeof import('vue')['computed']>
     readonly computedAsync: UnwrapRef<typeof import('@vueuse/core')['computedAsync']>

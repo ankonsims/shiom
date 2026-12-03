@@ -44,3 +44,4 @@ prisma/database/
 # 测试/对比数据
 导出数据对比/
 test.txt
+.visualizer/

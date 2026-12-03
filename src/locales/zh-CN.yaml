@@ -96,7 +96,7 @@ config:
     browserCleanupHistory: 立即清理超过保留天数的历史记录和 Activity 中的 URL
     runAsAdmin: 以管理员身份开机启动，提高自动监听获取窗口的权限
     restartService: 更改端口号后，点击重启服务
-    checkUpdate: 主动弹出更新弹窗
+    checkUpdate: 启动时检查 GitHub 上的新版本，有更新时在状态栏提示
     resetWelcome: 重置后下次启动将显示欢迎页面，不会清除任何数据
     openDataFolder: 打开数据库文件所在的目录
     fullReset: 删除所有数据和设置并重启应用，此操作不可恢复
@@ -245,10 +245,10 @@ tray:
   quit: 退出
 updater:
   title: 更新
-  content: 新版本{version}已发布，确定更新吗?
+  content: 新版本 {version} 已发布，打开下载页面吗？
   checkUpdate: 拉取最新版本时出现错误
   updating: 更新过程中出现错误
-  reinstall: 需卸载后，在官网下载最新版本
+  reinstall: 需卸载后，在 GitHub Releases 下载最新版本
   latest: 已经是最新版本
 timer:
   countdown: 倒计时已达到目标时间
@@ -289,8 +289,10 @@ activity:
   bar: 柱状图
 about:
   website: 官网
-  github: Github
+  github: GitHub 仓库
   steam: Steam
+  upstream: 原项目 Shion
+  basedOn: 基于 Shion 二次开发，GPL-3.0 开源
   checkUpdate: 检查更新
   copy: 已复制到剪贴板
   appInfo: 复制应用信息
@@ -443,6 +445,7 @@ titleBar:
   help:
     desc: 帮助
     about: 关于
+    welcome: 欢迎页
     tour: 使用教程
     log: 日志管理
     devtools: 打开开发者工具

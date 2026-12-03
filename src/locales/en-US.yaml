@@ -96,7 +96,7 @@ config:
     browserCleanupHistory: Immediately cleanup history and Activity URLs older than retention days
     runAsAdmin: Start the computer as an admin to increase the permissions of the automatic monitoring
     restartService: After changing the port, click to restart the service
-    checkUpdate: Automatically pop up an update pop-up window
+    checkUpdate: Check GitHub for a new release on launch and show it in the status bar
     resetWelcome: After reset, welcome page will show on next launch. No data will be deleted
     openDataFolder: Open the folder where the database file is located
     fullReset: Delete all data and settings, then restart the app. This action cannot be undone
@@ -245,10 +245,10 @@ tray:
   quit: Quit
 updater:
   title: Update
-  content: The new version {version} has been released. Are you sure to update it?
+  content: Version {version} is available. Open the download page?
   checkUpdate: An error occurred while pulling the latest version
   updating: An error occurred while updating
-  reinstall: After uninstallation, download the latest version from the official website
+  reinstall: Uninstall, then download the latest version from GitHub Releases
   latest: You have the latest version
 timer:
   countdown: The countdown has reached the target time
@@ -289,8 +289,10 @@ activity:
   bar: Bar chart
 about:
   website: Official website
-  github: Github
+  github: GitHub repository
   steam: Steam
+  upstream: Upstream project Shion
+  basedOn: Based on Shion, open source under GPL-3.0
   checkUpdate: Check for updates
   copy: Copied to clipboard
   appInfo: copy app info
@@ -363,6 +365,7 @@ titleBar:
   help:
     desc: Help
     about: About
+    welcome: Welcome
     tour: Tutorial
     log: Log Management
     devtools: Open developer tools

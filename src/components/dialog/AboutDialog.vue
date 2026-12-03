@@ -3,6 +3,8 @@ import { open } from '@tauri-apps/plugin-shell'
 import { writeText } from '@tauri-apps/plugin-clipboard-manager'
 import { invoke } from '@tauri-apps/api/core'
 
+import { SHIOM_REPOSITORY, UPSTREAM_REPOSITORY } from '@/stores/useUpdateStore'
+
 const props = defineProps<{
   visible: boolean
 }>()
@@ -15,12 +17,10 @@ const configStore = useConfigStore()
 const updateStore = useUpdateStore()
 const { config } = storeToRefs(configStore)
 const { start } = updateStore
+const repository = SHIOM_REPOSITORY
+const upstream = UPSTREAM_REPOSITORY
 const { updating } = storeToRefs(updateStore)
 
-const repository = 'https://github.com/shion-app/shion'
-const steam = 'https://store.steampowered.com/app/3026040/shion/'
-
-const website = computed(() => config.value.locale == 'zh-CN' ? 'https://shion.app/zh/' : 'https://shion.app/')
 const version = computed(() => `v${config.value.version}`)
 
 async function update() {
@@ -43,15 +43,18 @@ async function copySystemInfo() {
 
 <template>
   <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.help.about')">
-    <v-card-text flex flex-col items-center class="max-h-[250px]">
+    <v-card-text flex flex-col items-center class="max-h-[290px]">
       <dynamic-logo />
       <div flex items-baseline my-4>
         <div text-6 font-bold>
-          Shiom
+          SHIOM
         </div>
         <div>
           ({{ version }})
         </div>
+      </div>
+      <div text-3 op-70 mb-4>
+        {{ $t('about.basedOn') }}
       </div>
       <div flex space-x-4>
         <v-btn color="primary" :text="$t('about.checkUpdate')" :loading="updating" @click="update" />
@@ -59,17 +62,8 @@ async function copySystemInfo() {
       </div>
     </v-card-text>
     <v-card-actions class="justify-center!">
-      <tooltip-button location="bottom" :tooltip="$t('about.website')" icon="mdi-web" @click="open(website)" />
       <tooltip-button location="bottom" :tooltip="$t('about.github')" icon="mdi-github" @click="open(repository)" />
-      <v-tooltip :text="$t('about.steam')" location="bottom">
-        <template #activator="{ props: tooltipProps }">
-          <v-btn icon v-bind="tooltipProps" @click="open(steam)">
-            <v-badge color="primary" content="pro">
-              <v-icon>mdi-steam</v-icon>
-            </v-badge>
-          </v-btn>
-        </template>
-      </v-tooltip>
+      <tooltip-button location="bottom" :tooltip="$t('about.upstream')" icon="mdi-source-fork" @click="open(upstream)" />
     </v-card-actions>
   </advanced-dialog>
 </template>

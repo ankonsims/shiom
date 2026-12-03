@@ -134,12 +134,14 @@ whenever(() => needPopupAnnouncement.value && config.value.welcomeShown, openAnn
           </v-btn>
         </template>
         <v-list min-width="150">
-          <v-list-item value="titleBar.help.about" :title="$t('titleBar.help.about')" @click="welcome = true" />
+          <v-list-item value="titleBar.help.welcome" :title="$t('titleBar.help.welcome')" @click="welcome = true" />
           <v-list-item value="titleBar.help.tour" :title="$t('titleBar.help.tour')" @click="config.tour = true" />
           <v-list-item
             value="titleBar.help.changelog" :title="$t('titleBar.help.changelog')"
             @click="changelog = true"
           />
+          <v-divider my-1 />
+          <v-list-item value="titleBar.help.about" :title="$t('titleBar.help.about')" @click="about = true" />
           <v-divider my-1 />
           <v-list-item value="titleBar.help.log" :title="$t('titleBar.help.log')" @click="logDialog = true" />
           <v-list-item value="titleBar.help.devtools" :title="$t('titleBar.help.devtools')" @click="openDevtools" />

@@ -1,5 +1,3 @@
-import { fetch } from '@tauri-apps/plugin-http'
-
 interface Announcement {
   date: string
   title: Record<string, string>
@@ -31,15 +29,14 @@ export const useAnnouncementStore = defineStore('announcement', () => {
   const hasNew = computed(() => ready.value && (lastVisited.value > 0) && (config.value.announcement.lastVisited != lastVisited.value))
   const needPopup = computed(() => hasNew.value && announcement.value.popup)
 
-  async function refresh() {
-    list.value = await (await fetch('https://shion.app/community/announcement.json')).json()
-  }
+  // Upstream Shion publishes its announcements at shion.app. They describe the
+  // upstream app (and its paid edition), so SHIOM no longer fetches them; the
+  // menu entry opens the local welcome page instead.
+  async function refresh() {}
 
   function readFinish() {
     config.value.announcement.lastVisited = lastVisited.value
   }
-
-  const _timer = new Timer(refresh, calcDuration(6, 'hour'), true)
 
   return {
     readFinish,
