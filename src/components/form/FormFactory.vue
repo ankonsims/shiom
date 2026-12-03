@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { VSelect } from 'vuetify/components/VSelect'
 import { VAutocomplete } from 'vuetify/components/VAutocomplete'
 import { VTextField } from 'vuetify/components/VTextField'
+import { VTextarea } from 'vuetify/components/VTextarea'
 import { VCheckbox } from 'vuetify/components/VCheckbox'
 
 import ColorPicker from './ColorPicker.vue'
@@ -91,6 +92,8 @@ function component(type: keyof FormItemProps) {
   switch (type) {
     case 'textField':
       return VTextField
+    case 'textarea':
+      return VTextarea
     case 'colorPicker':
       return ColorPicker
     case 'select':

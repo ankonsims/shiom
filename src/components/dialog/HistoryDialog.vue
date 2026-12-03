@@ -107,7 +107,7 @@ async function cancelSync() {
 </script>
 
 <template>
-  <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.view.history')">
+  <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.preference.history')">
     <v-card-text class="sm:max-h-[400px]" overflow-y-auto>
       <div>{{ $t('history.tip') }}</div>
       <div grid grid-cols-3>

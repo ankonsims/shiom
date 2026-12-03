@@ -9,11 +9,15 @@ export enum WidgetType {
   DAILY_ACTIVIRY,
   RECENT_ACTIVIRY_PIE,
   SINGLE_CATEGORY_HEATMAP,
+  COMBINED_HEATMAP,
+  CUSTOM_COMBINED_HEATMAP,
+  CUSTOM_COMBINED_BAR,
+  TODAY_ACTIVITY_PIE,
 }
 
 @injectModel<OriginOverview, TransformOverview>({
   set: v => ({ data: JSON.stringify(v.data) }),
-  get: e => ({ data: JSON.parse(e.data) }),
+  get: e => ({ data: e.data ? JSON.parse(e.data) : {} }),
 })
 export class Overview extends Model<TransformOverview> {
   table = 'overview' as const

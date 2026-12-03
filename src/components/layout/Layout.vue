@@ -15,8 +15,10 @@ const { ready } = storeToRefs(configStore)
       </nav-action>
     </layout-nav>
     <layout-main>
-      <router-view v-slot="{ Component }">
-        <component :is="Component" v-if="ready" />
+      <router-view v-slot="{ Component, route }">
+        <keep-alive :include="['index', 'timeblock', 'timeline']">
+          <component :is="Component" v-if="ready" :key="route.path" />
+        </keep-alive>
       </router-view>
     </layout-main>
     <layout-footer>

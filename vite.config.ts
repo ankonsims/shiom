@@ -42,8 +42,8 @@ export default defineConfig({
       presets: [presetUno(), presetAttributify(), presetIcons(), presetTypography()],
       transformers: [transformerDirectives()],
       shortcuts: {
-        'uno-card': 'bg-white dark:bg-[#313131]',
-        'uno-card-surface': 'bg-white dark:bg-[#424242]',
+        'uno-card': 'bg-white dark:bg-[#212121]',
+        'uno-card-surface': 'bg-white dark:bg-[#212121]',
       },
     }),
     Components({
@@ -53,7 +53,7 @@ export default defineConfig({
     Pages({
       extendRoute: (route) => {
         if (route.path == '/collection')
-          return { ...route, redirect: '/collection/plan' }
+          return { ...route, redirect: '/collection/monitor' }
 
         return route
       },

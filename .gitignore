@@ -1,26 +1,46 @@
-# Logs
-logs
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+src-tauri/target/
+src-autostart/target/
+plugins/**/target/
+plugins/**/node_modules/
+plugins/**/webview-dist/
+
+# 日志
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# 编辑器
+.vscode/*
+!.vscode/extensions.json
+.idea/
 
-# Editor directories and files
-.idea
+# 系统文件
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
 
-.visualizer
-prisma/database
-coverage
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 临时文件
+*.tmp
+*.temp
+
+# 安装包（太大了不需要追踪）
+*.exe
+*.msi
+
+# 数据库文件（包含个人数据）
+prisma/database/
+*.db
+*.db-shm
+*.db-wal
+
+# 测试/对比数据
+导出数据对比/
+test.txt

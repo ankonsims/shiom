@@ -84,18 +84,23 @@ export const useUpdateStore = defineStore('update', () => {
     }
   }
 
-  watchOnce(() => config.value.checkUpdate, async (v) => {
-    if (v) {
-      const open = await start()
-      open?.()
-    }
-  })
+  // watchOnce(() => config.value.checkUpdate, async (v) => {
+  //   if (v) {
+  //     const open = await start()
+  //     open?.()
+  //   }
+  // })
 
-  const _timer = new Timer(async () => {
-    const update = await getUpdate()
-    if (update)
-      needUpdate.value = true
-  }, calcDuration(6, 'hour'), true)
+  // const _timer = new Timer(async () => {
+  //   try {
+  //     const update = await getUpdate()
+  //     if (update)
+  //       needUpdate.value = true
+  //   }
+  //   catch (e) {
+  //     error(`update check error: ${e}`)
+  //   }
+  // }, calcDuration(6, 'hour'), true)
 
   return {
     start,

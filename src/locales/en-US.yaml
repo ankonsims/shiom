@@ -28,35 +28,111 @@ config:
   timelineMinMinute: Minimum time
   timelineGroupGapMinute: Grouping Intervals
   timeblockMinMinute: Minimum time
+  timeblockMaxParallel: Max parallel
   themeColor: Theme color
   colorMode: Theme Mode
   watcherWhitelist: Monitor whitelist
+  watcherTimeout: Activity timeout
   faviconService: Favicon service
   scheduledExport: Scheduled export
   scheduledExportPath: Path
   scheduledExportPeriod: Period
+  timeblockMergeMinutes: Merge interval
+  timelineMergeMinutes: Timeline merge interval
+  autoRefreshInterval: Auto refresh
+  refreshOnFocus: Refresh on focus
+  heatmapCellGap: Heatmap cell gap
+  widgetGap: Widget gap
+  widgetPadding: Widget padding
+  minActivityDuration: Min activity duration
+  fontFamilyCN: Chinese font
+  fontFamilyEN: English font
+  chartAnimation: Chart animation
+  consoleLogEnabled: Enable console log collection
+  consoleLogPath: Log save directory
+  consoleLogAutoSaveOnExit: Auto save log on exit
+  resetWelcome: Reset welcome status
+  matlabTracking: MATLAB Tracking
+  matlabTrackingEnabled: Enable MATLAB tracking
+  matlabCustomPath: Custom path display
+  matlabPathStartLevel: Path start level
+  matlabPathLevels: Path levels to show
+  matlabCopyScript: Copy startup script
+  browserRecordTitle: Record browser title
+  browserRecordUrl: Record URL
+  browserHistoryRetentionDays: History retention days
+  browserCleanupHistory: Cleanup old data
   desc:
     timelineMinMinute: When displaying the timeline, filter out segments smaller than the current minute
     timelineGroupGapMinute: When displaying the timeline, separate segments of the same type that are separated by the current minute
+    timelineMergeMinutes: Merge activities with same title within interval (0 to disable)
     watcherWhitelist: Programs that are in the following folders and have not been added will be added when running
+    watcherTimeout: Stop timing after no mouse, keyboard, or audio activity for this duration (seconds)
     faviconService: Select service providers in the timeline for website icon requests
     timeblockMinMinute: When displaying the timeblock, filter out segments smaller than the current minute
+    timeblockMergeMinutes: When displaying the timeblock, merge segments of the same type with intervals less than the current minute
+    timeblockMaxParallel: Maximum number of programs displayed at the same time in timeblock, 0 for unlimited
+    autoRefreshInterval: Auto refresh data interval (minutes), 0 to disable
+    refreshOnFocus: Automatically refresh page data when window gains focus
+    heatmapCellGap: Gap between heatmap cells (0-5, default 2)
+    widgetGap: Gap between overview widgets (8-32, default 20)
+    widgetPadding: Inner padding of widget card (4-24, default 16)
+    minActivityDuration: Activities shorter than this (seconds) won't show in details (0-60, default 5)
     scheduledExportPath: Click to select the save path
+    fontFamilyCN: Enter font name, e.g. "Microsoft YaHei", leave empty for system default
+    fontFamilyEN: Enter font name, e.g. "Arial", leave empty for system default
+    chartAnimation: Enable chart animation effects
+    consoleLogEnabled: When enabled, console logs will be collected and can be saved from the Help menu
+    consoleLogPath: Click to select log save directory, leave empty for default log directory
+    consoleLogAutoSaveOnExit: Automatically save collected console logs when closing the app
+    matlabTrackingEnabled: When enabled, track MATLAB working directory (same format as VSCode)
+    matlabCustomPath: When off shows working directory name, when on allows custom level settings
+    matlabPathStartLevel: Start from which level from root (0=first level, excluding drive letter)
+    matlabPathLevels: How many directory levels to show from start level
+    matlabCopyScript: Copy script to Documents/MATLAB/startup.m to enable tracking
+    browserRecordTitle: When off, browser activities only record program, not page titles
+    browserRecordUrl: When off, URLs are not recorded and history matching is skipped (saves storage)
+    browserHistoryRetentionDays: Auto cleanup browser history cache older than this (0=keep forever)
+    browserCleanupHistory: Immediately cleanup history and Activity URLs older than retention days
     runAsAdmin: Start the computer as an admin to increase the permissions of the automatic monitoring
     restartService: After changing the port, click to restart the service
     checkUpdate: Automatically pop up an update pop-up window
+    resetWelcome: After reset, welcome page will show on next launch. No data will be deleted
+    openDataFolder: Open the folder where the database file is located
+    fullReset: Delete all data and settings, then restart the app. This action cannot be undone
   tooltip:
     runAsAdmin: Not recommended to enable (unstable operation)
   tab:
     general: General
-    behavior: Behavior
     appearance: Appearance
+    refresh: Refresh
+    behavior: Behavior
+    browser: Browser
+    plugin: Plugin
     export: Export
     service: Service
+    init: Initialize
+  openDataFolder: Open data folder
+  fullReset: Full reset
+  fullResetConfirm:
+    title: Confirm full reset
+    message: This will delete all data and settings, including monitoring records, labels, plans, user preferences, etc. This action cannot be undone. Are you sure you want to continue?
+  devResetComplete:
+    title: Reset Complete
+    message: Database has been deleted. Since you are in development mode, please manually close and re-run pnpm tauri dev to complete the initialization.
   header:
     timeline: Timeline
     timeblock: Timeblock
     monitor: Monitor
+    spacing: Spacing
+    font: Font
+    other: Other
+    consoleLog: Console Log
+    matlab: MATLAB
+    browser: Browser Recording
+  placeholder:
+    fontFamily: Font name
+    consoleLogPath: Use default log directory
   export:
     period:
       day: Day
@@ -111,6 +187,26 @@ error:
   unhandle: Unhandled exception({error})
 message:
   success: Operate successfully
+  logSaved: Log saved to {path}
+  logSaveFailed: Failed to save log
+  logEmpty: No logs collected, please enable log collection first
+  logCleared: Logs cleared
+  openLogDirFailed: Failed to open log folder
+logDialog:
+  title: Log Management
+  openLogDir: Open Log Folder
+  openLogDirDesc: View application log files
+  consoleLog: Console Log
+  enableCollection: Enable Log Collection
+  enableCollectionDesc: Collect console output for debugging
+  autoSaveOnExit: Auto Save on Exit
+  autoSaveOnExitDesc: Automatically save collected logs when exiting
+  savePath: Save Directory
+  defaultPath: Use default log directory
+  logCount: Collected Logs
+  logCountDesc: Currently collected {count} log entries
+  saveNow: Save Now
+  clear: Clear
 note:
   fill:
     title: Fill in information
@@ -124,9 +220,13 @@ note:
 modal:
   submit: Submit
   cancel: Cancel
+  confirm: Confirm
   prompt: Prompt
   confirmDelete: Are you sure to delete?
   reset: Reset
+  close: Close
+  open: Open
+  size: 'Window size: {size}'
 button:
   update: Update
   remove: Remove
@@ -169,6 +269,19 @@ program:
   name: Name
   color: Color
   path: Path
+  useTitle: Record window title
+  useTitleHint: Whether to record window titles to database
+  showTitle: Show window title
+  showTitleHint: Whether to display window titles in UI (requires recording)
+  filterRules: Title filter rules
+  filterRulesHint: |-
+    BLOCK A - skip titles containing A
+    REPLACE A=>B - replace A with B
+    TITLE A=>B - replace entire title with B
+  filterRulesPlaceholder: |-
+    BLOCK gaming
+    REPLACE procrastinate=>working
+    TITLE sleeping=>time to wake up
 activity:
   idle: Idle
   detail: Open log
@@ -239,9 +352,9 @@ hint:
   label: Under the plan, subdivide types
   dimension: Now everything is connected
 titleBar:
-  view:
-    desc: View
-    setting: Setting
+  setting: Settings
+  preference:
+    desc: Preferences
     sync: Sync
     history: Browser history
     importExport: Import and export
@@ -251,7 +364,7 @@ titleBar:
     desc: Help
     about: About
     tour: Tutorial
-    log: Open log dir
+    log: Log Management
     devtools: Open developer tools
     changelog: Changelog
     problem: General problem
@@ -268,9 +381,13 @@ timeline:
   dimension: Dimension
   filter: Filter Categories
   reset: Reset Filter condition
+  undefined: Category
 timelineGraph:
   include: '{count} items, spent {totalTime}'
   includeCount: '{count} items'
+  activity:
+    filterTip: Click to filter this program
+    openUrl: Click to open webpage
   update:
     title: Update Note
     start: Start
@@ -284,6 +401,7 @@ timelineGraph:
     compress: Need to expand the group first
     tooltip: Click to open the software
     wait: Now opening the software
+    filterTip: Click to filter this program
   moment:
     tooltip: Click to open the software
 upload:
@@ -293,19 +411,27 @@ upload:
 widget:
   type: Type
   typeDesc:
-    ACTIVE_STATUS_CALENDAR: Active status calendar
+    ACTIVE_STATUS_CALENDAR: Active status heatmap
     SINGLE_CATEGORY_BAR: Single category bar
     TEXT_SUMMARY: Text Summary
-    DAILY_ACTIVIRY: Daily activity
+    DAILY_ACTIVIRY: Daily activity bar
     RECENT_ACTIVIRY_PIE: Recent activity pie
     SINGLE_CATEGORY_HEATMAP: Single category heatmap
+    COMBINED_HEATMAP: Combined program heatmap
+    CUSTOM_COMBINED_HEATMAP: Custom combined heatmap
+    CUSTOM_COMBINED_BAR: Custom combined bar
+    TODAY_ACTIVITY_PIE: Daily activity pie
   subtitle:
-    ACTIVE_STATUS_CALENDAR: Summary of Daily Records Over the Past Year
-    SINGLE_CATEGORY_BAR: Daily single category bar in recent days
+    ACTIVE_STATUS_CALENDAR: Summary heatmap of daily records over the past year
+    SINGLE_CATEGORY_BAR: Daily single category bar chart in recent days
     TEXT_SUMMARY: Average duration of a single category
-    DAILY_ACTIVIRY: Hourly records for 24 hours
+    DAILY_ACTIVIRY: Hourly records bar chart for 24 hours
     RECENT_ACTIVIRY_PIE: The proportion of various activities in recent days
     SINGLE_CATEGORY_HEATMAP: Daily single category heatmap in recent days
+    COMBINED_HEATMAP: Combined heatmap for multiple programs
+    CUSTOM_COMBINED_HEATMAP: Custom heatmap for selected programs and windows
+    CUSTOM_COMBINED_BAR: Custom bar chart for selected programs and windows
+    TODAY_ACTIVITY_PIE: Activity proportion for selected date
   column: Occupy column
   row: Occupy row
   singleCategoryBar:
@@ -315,6 +441,38 @@ widget:
     program: Program
     dimension: Dimension
     vertical: Vertical arrangement
+  combinedHeatmap:
+    programs: Select programs
+    name: Group name
+  customCombined:
+    programs: Select programs
+    programsHint: Optional, all programs if not selected
+    windows: Select windows
+    windowsHint: Optional, track by specific window titles (e.g. VSCode workspaces)
+    name: Custom name
+    selectPrefixes: Select websites
+    selectPrefixesHint: Optional, track by browser website prefix (e.g. YouTube, GitHub)
+  activeStatusCalendar:
+    defaultTitle: Total Activity
+    days: ' days'
+    total: 'Total '
+    today: 'Today '
+    avg: 'Avg '
+    day: '/day'
+  heatmap:
+    timeRange: Time range
+    timeRangeOptions:
+      auto: Auto fit
+      month1: Last 1 month
+      month3: Last 3 months
+      month6: Last 6 months
+      year1: Last 1 year
+    maxHours: Max hours
+    maxHoursHint: Time to reach full color (single app default 6h, combined/calendar default 12h)
+    showDetail: Show window details
+    showDetailHint: Show duration of each window when hovering
+    useTitle: Use window title for statistics
+    useTitleHint: When enabled, group statistics by window title; when disabled, only count total time per program
   textSummary:
     clockIn: Clock in
     day: '{day} days'
@@ -332,6 +490,9 @@ statusBar:
   refresh:
     text: Refresh
     tooltip: Refresh page
+  update:
+    text: New version released
+    tooltip: Click to update
   calendar:
     year: Year
     month: Month
@@ -340,7 +501,9 @@ statusBar:
       month: Switch to month
   timeline:
     node:
-      text: Data Group
+      text:
+        compress: Compress
+        decompress: Decompress
       tooltip:
         compress: Compress
         decompress: Decompress
@@ -349,6 +512,7 @@ statusBar:
       tooltip: Search and navigate
     filter:
       tooltip: Filter Categories
+      clear: Clear Filter
     history:
       text: Pulling record
       tooltip: Browser history
@@ -361,9 +525,6 @@ statusBar:
     search:
       text: Search
       tooltip: Search
-  update:
-    text: New version released
-    tooltip: Click to update
   help:
     text: Help
     tooltip:
@@ -406,7 +567,7 @@ tour:
   prevBtnText: Previous
   step1:
     title: Start
-    description: Thank you for using shion, let me introduce it quickly. If you have any questions, please check the help in the top bar and status bar.🎉
+    description: Thank you for using Shiom, let me introduce it quickly. If you have any questions, please check the help in the top bar and status bar.🎉
   step1-1:
     title: Tips
     description: The software is still in the development stage, you need to know before using it ⚠️
@@ -439,9 +600,9 @@ history:
     button: Cancel sync
 search:
   tab:
+    activity: Activity
     history: History
     moment: Moment
-    remark: Remark
   tip:
     input: Enter keywords and click to search
     empty: No matching content
@@ -453,8 +614,10 @@ importExport:
   import: Import
   export: Export
   relaunch: Preparing to relaunch soon...
+  migrating: Checking database compatibility...
   verify:
     noMigration: There is an issue with importing data. Please re export the old data on the migrated machine
+    noDatabase: Database file (data.db) not found, please confirm you selected a valid export data
     version: The data version does not match. The source data is {source}, and the current version is {version}
 changelog:
   title: Changelog
@@ -471,6 +634,11 @@ refresh:
   error: Error occurred during refresh
 timeblock:
   today: Today
+  selectDate: Select Date
+  titles: Titles
+  more: more
+  zoomIn: Zoom In
+  zoomOut: Zoom Out
 extension:
   tab:
     dandanplay: Dandanplay
@@ -512,7 +680,7 @@ help:
     step2: For example, you create a **reading** plan, and a **specific book** is the label, and the record is **an activity**
     step3: For a general introduction to manual recording, please go to [link](https://shion.app/guide/record#manual)
   automatic:
-    step1: By adding the specified software, let shion monitor its activities, and its **mouse**, **keyboard**, **audio** activities will be monitored
+    step1: By adding the specified software, let Shiom monitor its activities, and its **mouse**, **keyboard**, **audio** activities will be monitored
     step2: If you think manual addition is too troublesome, click `View`-`Settings`-`Monitor whitelist` to add
     step3: If you encounter trouble, you can go to [link](https://shion.app/guide/record#automatic)
   dimension:
@@ -531,7 +699,7 @@ report:
   tip: When there are too many data categories, only a limited number are shown in the chart
 reportChart:
   save: Save
-  summary: shion summary report
+  summary: Shiom summary report
   title:
     program: Program
     plan: Plan

@@ -4,5 +4,5 @@
 )]
 
 fn main() {
-    shion_lib::run();
+    shiom_lib::run();
 }

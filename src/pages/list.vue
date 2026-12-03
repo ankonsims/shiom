@@ -2,6 +2,10 @@
 import PageLabel from '@/components/page/PageLabel.vue'
 import PagePlan from '@/components/page/PagePlan.vue'
 
+defineOptions({
+  name: 'list',
+})
+
 const { t } = useI18n()
 
 const tab = ref('ref')

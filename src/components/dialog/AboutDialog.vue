@@ -47,7 +47,7 @@ async function copySystemInfo() {
       <dynamic-logo />
       <div flex items-baseline my-4>
         <div text-6 font-bold>
-          shion
+          Shiom
         </div>
         <div>
           ({{ version }})

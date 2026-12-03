@@ -12,14 +12,20 @@ export class Program extends Model<TransformProgram> {
     return this.transaction().execute(async (trx) => {
       const { name, path, icon } = value
       const color = randomColor()
+      
+      // 检查是否是社交软件，社交软件默认不记录和显示窗口标题（保护隐私）
+      const isSocialApp = this.isSocialApplication(name, path)
+      
       const { lastInsertId } = await trx.program.insert({
         name,
         path,
         icon: '',
         color,
         platform: PLATFORM,
+        useTitle: isSocialApp ? 0 : 1,  // 社交软件默认不记录标题
+        showTitle: isSocialApp ? 0 : 1, // 社交软件默认不显示标题
       })
-      const asset = await upload(`${name}.png`, new Uint8Array(icon))
+      const asset = await upload(`${name}.png`, new Uint8Array(icon as any))
       await trx.program.update(lastInsertId, {
         sort: lastInsertId,
         icon: asset,
@@ -38,6 +44,60 @@ export class Program extends Model<TransformProgram> {
 
   batchRemoveRelation(idList: number[]) {
     return this.transaction().execute(trx => Promise.all(idList.map(id => trx.program.removeRelation(id))))
+  }
+
+  /**
+   * 检查是否是社交/通讯软件（这类软件默认不记录窗口标题以保护隐私）
+   */
+  private isSocialApplication(name: string, path: string): boolean {
+    const lowerName = name.toLowerCase()
+    const lowerPath = path.toLowerCase()
+    
+    // 社交/通讯软件关键词列表
+    const socialKeywords = [
+      // 微信
+      'wechat', 'weixin', '微信',
+      // QQ
+      'qq.exe', 'qqnt', 'tim',
+      // 飞书
+      'feishu', 'lark', '飞书',
+      // 钉钉
+      'dingtalk', '钉钉',
+      // 企业微信
+      'wxwork', '企业微信',
+      // Telegram
+      'telegram',
+      // WhatsApp
+      'whatsapp',
+      // Discord
+      'discord',
+      // Slack
+      'slack',
+      // Skype
+      'skype',
+      // Teams
+      'teams',
+      // Signal
+      'signal',
+      // Line
+      'line.exe',
+      // 旺旺
+      'aliwangwang', '阿里旺旺',
+      // 陌陌
+      'momo', '陌陌',
+      // 探探
+      'tantan', '探探',
+      // 邮件客户端
+      'outlook', 'foxmail', 'thunderbird', 'mailmaster', '网易邮箱',
+    ]
+    
+    for (const keyword of socialKeywords) {
+      if (lowerName.includes(keyword) || lowerPath.includes(keyword)) {
+        return true
+      }
+    }
+    
+    return false
   }
 
   @get()
@@ -68,6 +128,9 @@ export class Program extends Model<TransformProgram> {
               'program.path',
               'program.sort',
               'program.hidden',
+              'program.useTitle',
+              'program.showTitle',
+              'program.filterRules',
               'program.platform',
               'program.deletedAt',
               'program.createdAt',

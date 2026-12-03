@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useLocale } from 'vuetify/lib/framework.mjs'
+import { useLocale } from 'vuetify'
 
 import type { NestedMenuItem, NestedMenuItemValue } from '@/interfaces'
 

@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core'
+import { db } from '@/modules/database'
 
 export interface ObsidianNote extends ObsidianNoteResult {
   color: string
@@ -27,14 +28,30 @@ interface SearchItem {
     updated: number
   }
 }
+
+// 注意：不使用缓存，确保每次都能获取最新的颜色设置
+async function getObsidianProgramColor(): Promise<string> {
+  try {
+    // 查找名称包含 "Obsidian" 的程序
+    const programs = await db.program.select()
+    const obsidianProgram = programs.find(p => p.name.toLowerCase().includes('obsidian'))
+    if (obsidianProgram) {
+      return obsidianProgram.color
+    }
+  } catch (e) {
+    console.error('Failed to get Obsidian program color:', e)
+  }
+  // 默认紫色（Obsidian 的品牌色）
+  return '#9c27b0'
+}
+
 export function useObsidian() {
-  const configStore = useConfigStore()
   const extensionStore = useExtensionStore()
 
-  const { config } = storeToRefs(configStore)
   const { config: extensionConfig } = storeToRefs(extensionStore)
 
   async function getList(start: number, end: number, groupId?: number): Promise<Array<ObsidianNote>> {
+    const color = await getObsidianProgramColor()
     return (await Promise.all(extensionConfig.value.obsidian.workspace.map(path =>
       invoke<Array<ObsidianNoteResult>>('read_obsidian', {
         path,
@@ -45,7 +62,7 @@ export function useObsidian() {
         groupId,
       })))).flat().map(i => ({
       ...i,
-      color: config.value.themeColor,
+      color,
     }))
   }
 
@@ -72,5 +89,6 @@ export function useObsidian() {
     getList,
     getGroupList,
     search,
+    getObsidianProgramColor,
   }
 }

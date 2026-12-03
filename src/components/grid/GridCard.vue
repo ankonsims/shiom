@@ -4,22 +4,26 @@ import { vOnLongPress } from '@vueuse/components'
 const props = defineProps<{
   title?: string
   subtitle?: string
-  selected: boolean
 }>()
 
-defineEmits(['update:selected'])
+defineEmits(['remove', 'edit'])
 
 defineOptions({
   inheritAttrs: false,
 })
 
-const { selected: selectedVModel } = useVModels(props)
 const { toggleDrag, dragged } = layoutInject()
 
 const mobileMenuVisible = ref(false)
 
 function handleLongpress() {
-  mobileMenuVisible.value = true
+  // 桌面端长按直接进入拖拽模式
+  if (isDesktop) {
+    toggleDrag(true)
+  } else {
+    // 移动端长按显示菜单
+    mobileMenuVisible.value = true
+  }
 }
 </script>
 
@@ -43,35 +47,30 @@ function handleLongpress() {
           <slot name="append" />
         </template>
         <slot :is-hovering="isHovering" />
+        <!-- 右上角操作按钮（删除和编辑并排），z-index 设为最高确保不被遮挡 -->
         <div
           v-if="isDesktop && !dragged"
-          :class="selectedVModel || isHovering ? 'opacity-100' : 'opacity-0'"
-          transition-opacity-400
-          absolute top-0 right-2 uno-card-surface
-        >
-          <v-checkbox
-            v-model="selectedVModel"
-            hide-details
-            density="comfortable"
-            @click.stop
-          />
-        </div>
-        <div
-          v-if="isDesktop && !dragged && $slots.menu"
           :class="isHovering ? 'opacity-100' : 'opacity-0'"
           transition-opacity-400
-          absolute bottom-2 right-2.5 uno-card-surface
+          absolute top-1 right-1 uno-card-surface flex gap-0.5 z-100
         >
-          <v-menu>
-            <template #activator="{ props: menuProps }">
-              <v-btn icon v-bind="menuProps" size="x-small">
-                <div i-mdi:menu-down text-6 />
-              </v-btn>
-            </template>
-            <v-list min-width="100">
-              <slot name="menu" />
-            </v-list>
-          </v-menu>
+          <v-btn
+            icon
+            size="x-small"
+            variant="text"
+            @click.stop="$emit('edit')"
+          >
+            <v-icon size="18">mdi-pencil-outline</v-icon>
+          </v-btn>
+          <v-btn
+            icon
+            size="x-small"
+            color="red"
+            variant="text"
+            @click.stop="$emit('remove')"
+          >
+            <v-icon size="18">mdi-trash-can-outline</v-icon>
+          </v-btn>
         </div>
         <v-menu v-if="isMobile && $slots.menu" v-model="mobileMenuVisible" scrim target="parent" offset="10">
           <v-list min-width="100">

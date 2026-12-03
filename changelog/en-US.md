@@ -2,6 +2,218 @@
 
 ## [Unreleased]
 
+## [0.15.8] - 2026-01-10
+
+### Added
+
+- **MATLAB Time Tracking**: New MATLAB working directory tracking feature
+  - Enable MATLAB tracking in Settings - Plugin
+  - Auto-read MATLAB status file to get current working directory
+  - Support custom path display levels
+  - One-click copy startup.m script
+  - Smart title filtering: only records `.m` files, auto-filters Figure windows, variable names, progress bars, etc.
+
+- **Browser Recording Settings**: New dedicated Browser settings tab
+  - Option to record browser window titles
+  - Option to record specific URLs
+  - Browser history retention days setting (0 = keep forever)
+  - Manual cleanup of expired browser history
+
+- **Timeline URL Navigation**: Browser activity records support clicking to open original webpage
+  - Works for both single and merged records
+  - Hover shows "Click to open webpage" tooltip
+
+- **Custom Combined Widget Enhancement**
+  - New "Group by prefix" option to aggregate by `[SiteName]` prefix
+  - Title bar shows today's duration statistics
+  - Support simultaneous selection of window titles and site prefixes, both can be displayed together
+  - Both heatmap and bar chart support prefix filtering
+
+- **Window Selector Optimization**
+  - Search filter support for quick window lookup
+  - One-click clear selection
+  - Selected items displayed as closable chips
+  - Dropdown menu max height limit to avoid overly long lists
+
+- **Database Schema Auto-upgrade**: Automatically add missing columns when importing old version data
+
+### Improved
+
+- Dark mode colors adjusted to softer dark gray (#212121) for better visual comfort
+- Settings subheaders now bold for better visibility
+- Browser and Plugin settings moved to separate tabs
+- Removed "Browser History" entry from Preferences menu (integrated into Settings)
+- Help - About now opens Welcome page
+- Timeline auto-scrolls to first activity when filtering by program
+- Monitor page filter dialog closes directly when no program selected
+
+### Fixed
+
+- Fixed Gemini showing as "Homepage", now correctly displays as `[Gemini]`
+- Fixed announcement menu red dot not disappearing after click
+- Fixed ChatGPT conversation title redirect error (e.g., `普惠数据 - 南海声速梯度海深查询` was incorrectly parsed)
+- Fixed custom combined widget unable to display window titles and site prefixes simultaneously
+
+## [0.15.2] - 2025-12-07
+
+### Added
+
+- **Title filter rules**: Configure BLOCK/REPLACE/TITLE rules per application
+- **Browser title preprocessing**: Auto-format to `[Site]Title`, special handling for YouTube
+- **Custom fonts**: Separate Chinese/English font settings for UI and all charts
+- **Chart animation toggle**: Disable for better performance on low-end devices
+- **Today's activity pie chart**: New overview widget showing daily usage breakdown
+- **Module spacing customization**: Margin, padding, border-radius adjustable in settings
+- **Dialog size presets**: S/M/L/XL with size memory
+- **Minimum record duration**: Skip activities shorter than threshold (default 5s)
+
+### Improved
+
+- **Global Tooltip display**: Can cross module boundaries, quadrant positioning based on window center
+- **Dialog height adaptation**: Auto scroll when overflow, close button always accessible
+- **Heatmap optimization**: Square cells, evenly spaced months, auto-centering for CN/EN
+- **Bar chart optimization**: Rounded corners, aligned date switcher, removed extra separators
+- **Pie chart optimization**: 1×2 size, full legend names
+- **Daily activity interaction**: Hover shows title list, click jumps to timeline, separators between apps
+- **Timeblock interaction**: Hover shows titles, click to jump, respects show_title setting
+- **Timeline navigation**: Click timeline button or back key to return to full timeline
+- **Drag mode**: Long press to enter, click blank or ESC to exit
+- **Settings restructure**: Settings promoted to top menu, Appearance/Refresh as separate categories
+- **Timeblock performance**: Removed 168 IntersectionObservers, pre-computed data structure
+
+### Fixed
+
+- Fixed dialog close button not working
+- Fixed Tooltip locked in module, jumping/drifting issues
+- Fixed heatmap cells not square, exceeding boundaries
+- Fixed bar chart Y-axis "0s" label cut off
+- Fixed new widget not refreshing on add
+- Fixed today's activity pie chart showing blank
+
+## [0.15.1] - 2025-12-05
+
+### Major Updates
+
+- **Window Title Level Time Tracking**: Upgraded from "application-level" to "window/project-level" tracking
+  - VSCode can distinguish different workspaces (projects)
+  - Obsidian can distinguish different notes and vaults
+  - Other applications can also record specific window content
+  - Timeline display format: `Visual Studio Code - shion-dev` instead of just `Visual Studio Code`
+
+- **x-win Window Monitoring Engine**: Introduced high-performance window monitoring
+  - 100ms polling to detect window changes
+  - Event-driven architecture: window title change = Activity switch
+  - Smart parsing of window title formats for various applications
+
+- **Database Model Upgrade**
+  - Activity table adds `title` field to directly record window title
+  - Program table adds `use_title` (whether to record title) and `show_title` (whether to display title) fields
+  - Simplified data structure, no longer relies on Remark table for title association
+
+### New Features
+
+- **Application Title Settings**: In Data Collection - Monitor page, each application can be configured independently
+  - Whether to record title: controls whether to track specific window titles
+  - Whether to display title: controls whether to show title details on timeline
+
+- **Smart Title Parsing**
+  - VSCode: Auto-extracts workspace name from `file - workspace - Visual Studio Code` format
+  - Obsidian: Auto-extracts note and vault name from `note - vault - Obsidian` format
+  - Automatically removes unsaved markers (●) and other interference characters
+
+### Bug Fixes
+
+- Fixed extra "working" characters in Obsidian titles
+- Fixed white screen and crash bugs in Data Collection - Monitor page
+- Fixed overlapping records or only recording last window when switching multiple windows of same application
+- Fixed duplicate names displaying on heatmap
+
+### Data Compatibility
+
+- Fully backward compatible with data from v0.14.x and earlier versions
+- Old data automatically adapts to new fields (title defaults to empty, use_title/show_title default to true)
+
+## [0.14.3] - 2025-12-03
+
+### New Features
+
+- **VSCode Coding Tracking**: New VSCode extension `Shion Tracker`
+  - Automatically records each file save and create operation
+  - Displays specific project name and file path on timeline
+  - Supports viewing VSCode coding activity in heatmap
+  - Click records to open corresponding file in VSCode
+
+- **VSCode Real-time Workspace Monitoring**: When VSCode window is active
+  - Automatically queries VSCode extension for current workspace name
+  - Records currently editing file
+  - Auto-detects workspace/file changes every 30 seconds
+  - Tracks coding activity without manual saving
+
+- **VSCode Heatmap Markers**: Visual Studio Code heatmap now supports file markers
+  - New "Show file markers" option (consistent with Obsidian)
+  - New "Show marker details" option, shows specific filename on hover
+
+### Technical Improvements
+
+- **Third-party Application API**: Enhanced HTTP API for external applications to send activity records
+  - `/api/auth` - Application authentication
+  - `/api/remark/create` - Create activity record
+
+- **VSCode Extension Local Server**: Extension starts local HTTP server (port 15786)
+  - `/workspace` - Get current workspace info
+  - `/health` - Health check
+  - Supports Shion actively querying workspace status
+
+## [0.14.2] - 2025-12-01
+
+### New Features
+
+- **Widget Color Customization**: Combined program heatmap and active status calendar now support custom colors
+- **Complete Translations**: Fixed missing Chinese translations for settings, reports, extensions, and other interfaces
+
+### UI Improvements
+
+- **Dark Mode Upgrade**: Adopted GitHub-style dark theme
+  - Background color adjusted to deeper #0d1117
+  - Surface color adjusted to #161b22
+  - Improved text contrast and readability
+  - Scrollbar styles adapted for dark mode
+
+## [0.14.1] - 2025-12-01
+
+### New Features
+
+- **Combined Program Heatmap**: New chart type that combines activity data from multiple programs into a single heatmap
+- **Refresh on Focus**: Automatically refresh page data when window gains focus
+- **Auto Refresh Interval**: Support setting automatic page data refresh interval (in minutes)
+
+### Feature Improvements
+
+- **Smart Timeblock Merging**: Support setting merge interval to automatically merge timeblock segments of the same type within the specified time gap
+- **Timeblock Overlap Handling**: Automatically merge overlapping timeblocks of the same program in the same column, avoiding display clutter
+- **Timeblock Parallel Limit**: Support setting maximum parallel display count for timeblocks, optimizing visual presentation
+
+### Architecture Upgrades
+
+- **Database Framework**: Migrated from Prisma ORM to SQLx/Sea-ORM
+  - Improved query performance, closer to native SQL
+  - Lower memory footprint, smoother application
+  - Faster startup, no need to load additional engine
+  - Smaller installation package size
+  - Compile-time type checking, fewer runtime errors
+
+- **Tauri 2.0 Upgrade**
+  - Fine-grained permission control, enhanced security
+  - New plugin system, more stable features
+  - Optimized IPC communication, faster UI response
+  - Better multi-window management support
+
+### Data Compatibility
+
+- Fully backward compatible with data from v0.13.5 and later versions
+- Unified `data.db` database file format
+- Simplified data import/export workflow
+
 ## [0.13.5] - 2025-02-15
 
 ### Added

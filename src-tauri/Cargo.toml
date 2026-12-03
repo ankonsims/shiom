@@ -1,6 +1,6 @@
 [package]
-name = "shion"
-version = "0.13.0"
+name = "shiom"
+version = "0.15.7"
 authors = ["hanaTsuk1"]
 license = "GPL-3.0-only"
 repository = "https://github.com/shion-app/shion"
@@ -9,28 +9,28 @@ edition = "2021"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [build-dependencies]
-tauri-build = { version = "2.0.0-rc.0", features = [] }
+tauri-build = { version = "2.0.0", features = [] }
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 log = "^0.4"
-tauri = { version = "2.0.0-rc.0", features = [ "protocol-asset", "tray-icon", "devtools"] }
-tauri-plugin-process = "2.0.0-rc.0"
-tauri-plugin-fs = "2.0.0-rc.3"
-tauri-plugin-shell = "2.0.0-rc.0"
-tauri-plugin-store = "2.0.0-rc.0"
-tauri-plugin-log = "2.0.0-rc.0"
-tauri-plugin-dialog = "2.0.0-rc.5"
+tauri = { version = "2.0.0", features = [ "protocol-asset", "tray-icon", "devtools"] }
+tauri-plugin-process = "2.0.0"
+tauri-plugin-fs = "2.0.0"
+tauri-plugin-shell = "2.0.0"
+tauri-plugin-store = "2.0.0"
+tauri-plugin-log = "2.0.0"
+tauri-plugin-dialog = "2.0.0"
 tauri-plugin-clipboard-manager = "2.1.0-beta"
-tauri-plugin-shion-watcher = { git = "https://github.com/shion-app/watcher" }
+tauri-plugin-shion-watcher = { path = "../plugins/watcher" }
 tauri-plugin-shion-history = { git = "https://github.com/shion-app/history" }
 tauri-plugin-shion-sql = { git = "https://github.com/shion-app/sql" }
-tauri-plugin-autostart = "2.0.0-rc.0"
-tauri-plugin-single-instance = "2.0.0-rc.0"
-tauri-plugin-updater = "2.0.0-rc.0"
-tauri-plugin-window-state = "=2.0.0-rc.5"
-tauri-plugin-http = "2.0.0-rc.1"
+tauri-plugin-autostart = "2.0.0"
+tauri-plugin-single-instance = "2.0.0"
+tauri-plugin-updater = "2.0.0"
+tauri-plugin-window-state = "2.0.0"
+tauri-plugin-http = "2.0.0"
 sys-locale = "0.3.1"
 thiserror = "1.0"
 parse-changelog = { version = "0.6", default-features = false, features = ["serde"] }
@@ -51,12 +51,16 @@ derive_more = { version = "1", features = ["full"] }
 reqwest = "0.12.4"
 open = "5.3.0"
 sea-orm = { version = "1.1.0-rc.1", features = [ "sqlx-sqlite", "runtime-tokio-native-tls", "macros" ] }
+sha2 = "0.10"
 gray_matter = "0.2.8"
 now = "0.1"
 dateparser = "0.2.1"
 grep = "0.3.1"
 walkdir = "2"
 is-root = "0.1.3"
+x-win = "5.3"
+rusqlite = { version = "0.31", features = ["bundled"] }
+url = "2.5"
 
 [package.metadata.bin]
 # cargo-run-bin
@@ -69,5 +73,5 @@ sea-orm-cli = { version = "1.1.0-rc.1" }
 custom-protocol = ["tauri/custom-protocol"]
 
 [lib]
-name = "shion_lib"
+name = "shiom_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]

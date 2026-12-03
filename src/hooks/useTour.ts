@@ -73,5 +73,6 @@ export function useTour() {
     tour.drive()
   }
 
-  whenever(() => ready.value && config.value.tour, start)
+  // 只有在欢迎弹窗已显示后才启动使用教程
+  whenever(() => ready.value && config.value.tour && config.value.welcomeShown, start)
 }

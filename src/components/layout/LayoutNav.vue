@@ -1,5 +1,11 @@
 <script setup lang="ts">
 const { railWidth, footerHeight, headerHeight } = layoutInject()
+
+const style = computed(() => ({
+  top: `${headerHeight}px`,
+  width: `${railWidth}px`,
+  bottom: `${footerHeight}px`,
+}))
 </script>
 
 <template>
@@ -7,11 +13,7 @@ const { railWidth, footerHeight, headerHeight } = layoutInject()
     id="nav"
     absolute
     left-0
-    :style="{
-      top: `${headerHeight}px`,
-      width: `${railWidth}px`,
-      bottom: `${footerHeight}px`,
-    }"
+    :style="style"
   >
     <slot />
   </nav>

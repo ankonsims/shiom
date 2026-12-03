@@ -55,6 +55,7 @@ pub async fn init(app: AppHandle, port: u16) -> std::io::Result<()> {
                         "/api/auth".to_string(),
                         "/api/stop".to_string(),
                         "/api/ping".to_string(),
+                        "/api/vscode/focus".to_string(),  // VSCode 焦点推送不需要认证
                     ],
                 })
                 .wrap(from_fn(not_found))
@@ -64,7 +65,9 @@ pub async fn init(app: AppHandle, port: u16) -> std::io::Result<()> {
                         .service(handler::auth)
                         .service(handler::create_remark)
                         .service(handler::stop)
-                        .service(handler::ping),
+                        .service(handler::ping)
+                        .service(handler::vscode_focus)
+                        .service(handler::get_vscode_focus),
                 )
         }
     })

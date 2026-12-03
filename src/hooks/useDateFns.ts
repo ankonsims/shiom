@@ -16,12 +16,16 @@ export function useDateFns() {
 
   const formatDuration: typeof _formatDuration = (...args) => {
     const [duration, options] = args
-    return _formatDuration(duration, {
+    const result = _formatDuration(duration, {
       locale: locale.value,
       zero: true,
       ...options,
-    },
-    )
+    })
+    // 中文环境下去除数字和单位之间的空格
+    if (l.value === 'zh-CN') {
+      return result.replace(/(\d)\s+/g, '$1')
+    }
+    return result
   }
 
   function formatHHmmss(time: number) {

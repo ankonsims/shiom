@@ -157,6 +157,28 @@ export function useAdapter() {
     return calcTime([...labelList, ...programList], start, end)
   }
 
+  // 缓存：避免重复查询所有活动数据
+  let allAdapterCache: { start: number; end: number; result: ActiveStatusMap } | null = null
+
+  // 获取所有活动的总时长（无筛选时使用）
+  const allAdapter = async (start: number, end: number): Promise<ActiveStatusMap> => {
+    // 检查缓存：如果查询范围相同，直接返回缓存结果
+    if (allAdapterCache && allAdapterCache.start === start && allAdapterCache.end === end) {
+      return allAdapterCache.result
+    }
+
+    const [noteList, activityList] = await Promise.all([
+      db.note.select({ start, end }),
+      db.activity.select({ start, end }),
+    ])
+    const result = calcTime([...noteList, ...activityList], start, end)
+
+    // 更新缓存
+    allAdapterCache = { start, end, result }
+
+    return result
+  }
+
   return {
     planAdapter,
     labelAdapter,
@@ -164,5 +186,6 @@ export function useAdapter() {
     historyAdapter,
     momentAdapter,
     dimensionAdapter,
+    allAdapter,
   }
 }

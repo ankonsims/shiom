@@ -60,7 +60,7 @@ onUnmounted(() => {
     }" :transition="page ? 'dialog-slide-transition' : 'dialog-transition'" class="sm:w-[600px]"
     :class="[props.page ? 'w-screen' : 'w-[90vw]']"
   >
-    <v-card v-if="props.card" v-drag="dragHandler" v-motion="'dialog'">
+    <v-card v-if="props.card" v-drag="dragHandler" v-motion="'dialog'" class="max-h-[90vh] overflow-y-auto">
       <v-toolbar v-if="props.page" class="bg-transparent!">
         <v-btn icon="mdi-arrow-left" @click="visibleVModel = false" />
         <v-toolbar-title>{{ props.title }}</v-toolbar-title>

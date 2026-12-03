@@ -33,8 +33,8 @@ export function useConfirmModal() {
       {
         attrs: {
           onConfirm: async () => {
-            if (attrs?.onConfirm)
-              await attrs.onConfirm()
+            if ((attrs as any)?.onConfirm)
+              await (attrs as any).onConfirm()
 
             modal.close()
           },

@@ -1,4 +1,8 @@
 <script setup lang="ts">
+defineOptions({
+  name: 'account',
+})
+
 const setting = ref(false)
 const about = ref(false)
 // const sync = ref(false)
@@ -7,9 +11,9 @@ const about = ref(false)
 <template>
   <div>
     <v-list>
-      <v-list-item value="titleBar.view.setting" :title="$t('titleBar.view.setting')" prepend-icon="mdi-cog" append-icon="mdi-chevron-right" @click="setting = true" />
+      <v-list-item value="titleBar.setting" :title="$t('titleBar.setting')" prepend-icon="mdi-cog" append-icon="mdi-chevron-right" @click="setting = true" />
       <v-list-item value="titleBar.help.about" :title="$t('titleBar.help.about')" prepend-icon="mdi-information" append-icon="mdi-chevron-right" @click="about = true" />
-      <!-- <v-list-item value="titleBar.view.sync" :title="$t('titleBar.view.sync')" prepend-icon="mdi-sync" append-icon="mdi-chevron-right" @click="sync = true" /> -->
+      <!-- <v-list-item value="titleBar.preference.sync" :title="$t('titleBar.preference.sync')" prepend-icon="mdi-sync" append-icon="mdi-chevron-right" @click="sync = true" -->
     </v-list>
   </div>
   <setting-dialog v-model:visible="setting" page />

@@ -16,7 +16,7 @@ const props = defineProps<{
 }>()
 
 const { date: dateVModel } = useVModels(props)
-const { historyAdapter, labelAdapter, monitorAdapter, planAdapter, momentAdapter, dimensionAdapter } = useAdapter()
+const { historyAdapter, labelAdapter, monitorAdapter, planAdapter, momentAdapter, dimensionAdapter, allAdapter } = useAdapter()
 
 let generatedYear = new Date().getFullYear()
 
@@ -30,7 +30,7 @@ const [isMonthMode, toggleMode] = useToggle(true)
 const scrollContainer = ref<HTMLElement>()
 
 const activeStatusMap = computedAsync<ActiveStatusMap>(async () => {
-  if (typeof props.id != 'number')
+  if (list.value.length === 0)
     return new Map()
 
   const { year: startYear, month: startMonth } = list.value[0]
@@ -39,25 +39,29 @@ const activeStatusMap = computedAsync<ActiveStatusMap>(async () => {
   const start = startDate.getTime()
   const end = endDate.getTime()
 
-  if (props.category == 'plan')
-    return await planAdapter(start, end, props.id)
+  // 如果有筛选条件，显示筛选项目的数据
+  if (typeof props.id === 'number') {
+    if (props.category == 'plan')
+      return await planAdapter(start, end, props.id)
 
-  if (props.category == 'label')
-    return await labelAdapter(start, end, props.id)
+    if (props.category == 'label')
+      return await labelAdapter(start, end, props.id)
 
-  if (props.category == 'monitor')
-    return await monitorAdapter(start, end, props.id)
+    if (props.category == 'monitor')
+      return await monitorAdapter(start, end, props.id)
 
-  if (props.category == 'history')
-    return await historyAdapter(start, end, props.id)
+    if (props.category == 'history')
+      return await historyAdapter(start, end, props.id)
 
-  if (props.category == 'moment')
-    return await momentAdapter(start, end, props.id)
+    if (props.category == 'moment')
+      return await momentAdapter(start, end, props.id)
 
-  if (props.category == 'dimension')
-    return await dimensionAdapter(start, end, props.id)
+    if (props.category == 'dimension')
+      return await dimensionAdapter(start, end, props.id)
+  }
 
-  return new Map()
+  // 没有筛选条件时，显示所有活动的总时长
+  return await allAdapter(start, end)
 })
 
 const { arrivedState } = useScroll(scrollContainer, {

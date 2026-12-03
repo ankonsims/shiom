@@ -3,7 +3,7 @@ import type { ComponentExposed } from 'vue-component-type-helpers'
 
 import SearchHistory from './SearchHistory.vue'
 import SearchMoment from './SearchMoment.vue'
-import SearchRemark from './SearchRemark.vue'
+import SearchActivity from './SearchActivity.vue'
 
 const props = defineProps<{
   visible: boolean
@@ -21,21 +21,21 @@ useHotkey('ctrl+f', () => {
 })
 
 const keyword = ref('')
-const tab = ref('general')
+const tab = ref('activity')
 const searched = ref(false)
 
-const searchRef = useRefList<ComponentExposed<typeof SearchHistory | typeof SearchMoment | typeof SearchRemark>>()
+const searchRef = useRefList<ComponentExposed<typeof SearchHistory | typeof SearchMoment | typeof SearchActivity>>()
 
-const searchList = ['history', 'moment', 'remark']
+const searchList = ['activity', 'history', 'moment']
 
 function getComponent(name: string) {
   switch (name) {
+    case 'activity':
+      return SearchActivity
     case 'history':
       return SearchHistory
     case 'moment':
       return SearchMoment
-    case 'remark':
-      return SearchRemark
   }
 }
 
@@ -74,9 +74,9 @@ watch(visibleVModel, (v) => {
     <v-card>
       <v-card-text>
         <v-tabs v-model="tab" color="primary">
+          <v-tab prepend-icon="mdi-window-maximize" :text="$t('search.tab.activity')" value="activity" />
           <v-tab prepend-icon="mdi-web" :text="$t('search.tab.history')" value="history" />
           <v-tab prepend-icon="mdi-pencil" :text="$t('search.tab.moment')" value="moment" />
-          <v-tab prepend-icon="mdi-map-marker" :text="$t('search.tab.remark')" value="remark" />
         </v-tabs>
         <v-tabs-window v-model="tab" class="h-[350px] pt-0! overflow-y-auto!">
           <component

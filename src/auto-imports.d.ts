@@ -10,6 +10,7 @@ declare global {
   const MIGRATION_FOLDER: typeof import('./stores/useExportStore')['MIGRATION_FOLDER']
   const PLATFORM: typeof import('./utils/shared')['PLATFORM']
   const Priority: typeof import('./hooks/useApplication')['Priority']
+  const TEST_MESSAGE: typeof import('./utils/test-tracking')['TEST_MESSAGE']
   const Timer: typeof import('./utils/timer')['Timer']
   const acceptHMRUpdate: typeof import('pinia')['acceptHMRUpdate']
   const asyncComputed: typeof import('@vueuse/core')['asyncComputed']
@@ -22,6 +23,7 @@ declare global {
   const computedEager: typeof import('@vueuse/core')['computedEager']
   const computedInject: typeof import('@vueuse/core')['computedInject']
   const computedWithControl: typeof import('@vueuse/core')['computedWithControl']
+  const consoleLogCollector: typeof import('./hooks/useConsoleLog')['consoleLogCollector']
   const controlledComputed: typeof import('@vueuse/core')['controlledComputed']
   const controlledRef: typeof import('@vueuse/core')['controlledRef']
   const createApp: typeof import('vue')['createApp']
@@ -49,10 +51,14 @@ declare global {
   const extendRef: typeof import('@vueuse/core')['extendRef']
   const extractTime: typeof import('./utils/time')['extractTime']
   const filterUniqueByKey: typeof import('./utils/index')['filterUniqueByKey']
+  const generateHeatmapColors: typeof import('./utils/heatmapColors')['generateHeatmapColors']
+  const generateHeatmapPieces: typeof import('./utils/heatmapColors')['generateHeatmapPieces']
   const generateRange: typeof import('./utils/time')['generateRange']
   const getActivePinia: typeof import('pinia')['getActivePinia']
+  const getChartFontFamily: typeof import('./hooks/useEcharts')['getChartFontFamily']
   const getCurrentInstance: typeof import('vue')['getCurrentInstance']
   const getCurrentScope: typeof import('vue')['getCurrentScope']
+  const getTooltipPosition: typeof import('./hooks/useEcharts')['getTooltipPosition']
   const h: typeof import('vue')['h']
   const ignorableWatch: typeof import('@vueuse/core')['ignorableWatch']
   const includeKeys: typeof import('./utils/index')['includeKeys']
@@ -102,6 +108,7 @@ declare global {
   const onStartTyping: typeof import('@vueuse/core')['onStartTyping']
   const onUnmounted: typeof import('vue')['onUnmounted']
   const onUpdated: typeof import('vue')['onUpdated']
+  const onWatcherCleanup: typeof import('vue')['onWatcherCleanup']
   const pausableWatch: typeof import('@vueuse/core')['pausableWatch']
   const provide: typeof import('vue')['provide']
   const provideLocal: typeof import('@vueuse/core')['provideLocal']
@@ -120,6 +127,8 @@ declare global {
   const refDefault: typeof import('@vueuse/core')['refDefault']
   const refThrottled: typeof import('@vueuse/core')['refThrottled']
   const refWithControl: typeof import('@vueuse/core')['refWithControl']
+  const refreshKey: typeof import('./hooks/usePageRefresh')['refreshKey']
+  const refreshMode: typeof import('./hooks/usePageRefresh')['refreshMode']
   const resolveComponent: typeof import('vue')['resolveComponent']
   const resolveRef: typeof import('@vueuse/core')['resolveRef']
   const resolveUnref: typeof import('@vueuse/core')['resolveUnref']
@@ -138,12 +147,14 @@ declare global {
   const syncRef: typeof import('@vueuse/core')['syncRef']
   const syncRefs: typeof import('@vueuse/core')['syncRefs']
   const templateRef: typeof import('@vueuse/core')['templateRef']
+  const testFunction: typeof import('./utils/test-tracking')['testFunction']
   const throttledRef: typeof import('@vueuse/core')['throttledRef']
   const throttledWatch: typeof import('@vueuse/core')['throttledWatch']
   const toRaw: typeof import('vue')['toRaw']
   const toReactive: typeof import('@vueuse/core')['toReactive']
   const toRef: typeof import('vue')['toRef']
   const toRefs: typeof import('vue')['toRefs']
+  const toValue: typeof import('vue')['toValue']
   const triggerRef: typeof import('vue')['triggerRef']
   const tryOnBeforeMount: typeof import('@vueuse/core')['tryOnBeforeMount']
   const tryOnBeforeUnmount: typeof import('@vueuse/core')['tryOnBeforeUnmount']
@@ -188,6 +199,7 @@ declare global {
   const useConfigStore: typeof import('./stores/useConfigStore')['useConfigStore']
   const useConfirmDialog: typeof import('@vueuse/core')['useConfirmDialog']
   const useConfirmModal: typeof import('./hooks/useConfirmModal')['useConfirmModal']
+  const useConsoleLog: typeof import('./hooks/useConsoleLog')['useConsoleLog']
   const useCounter: typeof import('@vueuse/core')['useCounter']
   const useCssModule: typeof import('vue')['useCssModule']
   const useCssVar: typeof import('@vueuse/core')['useCssVar']
@@ -239,6 +251,7 @@ declare global {
   const useHistoryStore: typeof import('./stores/useHistoryStore')['useHistoryStore']
   const useHotkey: typeof import('./hooks/useHotkey')['useHotkey']
   const useI18n: typeof import('vue-i18n')['useI18n']
+  const useId: typeof import('vue')['useId']
   const useIdle: typeof import('@vueuse/core')['useIdle']
   const useImage: typeof import('@vueuse/core')['useImage']
   const useInfiniteScroll: typeof import('@vueuse/core')['useInfiniteScroll']
@@ -255,6 +268,7 @@ declare global {
   const useMediaQuery: typeof import('@vueuse/core')['useMediaQuery']
   const useMemoize: typeof import('@vueuse/core')['useMemoize']
   const useMemory: typeof import('@vueuse/core')['useMemory']
+  const useModel: typeof import('vue')['useModel']
   const useMonitorStore: typeof import('./stores/useMonitorStore')['useMonitorStore']
   const useMounted: typeof import('@vueuse/core')['useMounted']
   const useMouse: typeof import('@vueuse/core')['useMouse']
@@ -311,6 +325,7 @@ declare global {
   const useSwipe: typeof import('@vueuse/core')['useSwipe']
   const useTailwindBreakpoints: typeof import('./hooks/useTailwindBreakpoints')['useTailwindBreakpoints']
   const useTauriListen: typeof import('./hooks/useTauriListen')['useTauriListen']
+  const useTemplateRef: typeof import('vue')['useTemplateRef']
   const useTemplateRefsList: typeof import('@vueuse/core')['useTemplateRefsList']
   const useTextDirection: typeof import('@vueuse/core')['useTextDirection']
   const useTextSelection: typeof import('@vueuse/core')['useTextSelection']
@@ -367,7 +382,26 @@ declare global {
 // for type re-export
 declare global {
   // @ts-ignore
-  export type { Component, ComponentPublicInstance, ComputedRef, InjectionKey, PropType, Ref, VNode } from 'vue'
+  export type { Component, ComponentPublicInstance, ComputedRef, DirectiveBinding, ExtractDefaultPropTypes, ExtractPropTypes, ExtractPublicPropTypes, InjectionKey, PropType, Ref, MaybeRef, MaybeRefOrGetter, VNode, WritableComputedRef } from 'vue'
+  import('vue')
+  // @ts-ignore
+  export type { GridList } from './hooks/useGrid'
+  import('./hooks/useGrid')
+  // @ts-ignore
+  export type { ObsidianNote, ObsidianGroup } from './hooks/useObsidian'
+  import('./hooks/useObsidian')
+  // @ts-ignore
+  export type { TemplateRefsList } from './hooks/useRefList'
+  import('./hooks/useRefList')
+  // @ts-ignore
+  export type { Migration } from './stores/useExportStore'
+  import('./stores/useExportStore')
+  // @ts-ignore
+  export type { StepCounter } from './utils/index'
+  import('./utils/index')
+  // @ts-ignore
+  export type { Timer } from './utils/timer'
+  import('./utils/timer')
 }
 // for vue template auto import
 import { UnwrapRef } from 'vue'
@@ -379,6 +413,7 @@ declare module 'vue' {
     readonly MIGRATION_FOLDER: UnwrapRef<typeof import('./stores/useExportStore')['MIGRATION_FOLDER']>
     readonly PLATFORM: UnwrapRef<typeof import('./utils/shared')['PLATFORM']>
     readonly Priority: UnwrapRef<typeof import('./hooks/useApplication')['Priority']>
+    readonly TEST_MESSAGE: UnwrapRef<typeof import('./utils/test-tracking')['TEST_MESSAGE']>
     readonly Timer: UnwrapRef<typeof import('./utils/timer')['Timer']>
     readonly acceptHMRUpdate: UnwrapRef<typeof import('pinia')['acceptHMRUpdate']>
     readonly asyncComputed: UnwrapRef<typeof import('@vueuse/core')['asyncComputed']>
@@ -391,6 +426,7 @@ declare module 'vue' {
     readonly computedEager: UnwrapRef<typeof import('@vueuse/core')['computedEager']>
     readonly computedInject: UnwrapRef<typeof import('@vueuse/core')['computedInject']>
     readonly computedWithControl: UnwrapRef<typeof import('@vueuse/core')['computedWithControl']>
+    readonly consoleLogCollector: UnwrapRef<typeof import('./hooks/useConsoleLog')['consoleLogCollector']>
     readonly controlledComputed: UnwrapRef<typeof import('@vueuse/core')['controlledComputed']>
     readonly controlledRef: UnwrapRef<typeof import('@vueuse/core')['controlledRef']>
     readonly createApp: UnwrapRef<typeof import('vue')['createApp']>
@@ -418,10 +454,14 @@ declare module 'vue' {
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
     readonly extractTime: UnwrapRef<typeof import('./utils/time')['extractTime']>
     readonly filterUniqueByKey: UnwrapRef<typeof import('./utils/index')['filterUniqueByKey']>
+    readonly generateHeatmapColors: UnwrapRef<typeof import('./utils/heatmapColors')['generateHeatmapColors']>
+    readonly generateHeatmapPieces: UnwrapRef<typeof import('./utils/heatmapColors')['generateHeatmapPieces']>
     readonly generateRange: UnwrapRef<typeof import('./utils/time')['generateRange']>
     readonly getActivePinia: UnwrapRef<typeof import('pinia')['getActivePinia']>
+    readonly getChartFontFamily: UnwrapRef<typeof import('./hooks/useEcharts')['getChartFontFamily']>
     readonly getCurrentInstance: UnwrapRef<typeof import('vue')['getCurrentInstance']>
     readonly getCurrentScope: UnwrapRef<typeof import('vue')['getCurrentScope']>
+    readonly getTooltipPosition: UnwrapRef<typeof import('./hooks/useEcharts')['getTooltipPosition']>
     readonly h: UnwrapRef<typeof import('vue')['h']>
     readonly ignorableWatch: UnwrapRef<typeof import('@vueuse/core')['ignorableWatch']>
     readonly includeKeys: UnwrapRef<typeof import('./utils/index')['includeKeys']>
@@ -471,6 +511,7 @@ declare module 'vue' {
     readonly onStartTyping: UnwrapRef<typeof import('@vueuse/core')['onStartTyping']>
     readonly onUnmounted: UnwrapRef<typeof import('vue')['onUnmounted']>
     readonly onUpdated: UnwrapRef<typeof import('vue')['onUpdated']>
+    readonly onWatcherCleanup: UnwrapRef<typeof import('vue')['onWatcherCleanup']>
     readonly pausableWatch: UnwrapRef<typeof import('@vueuse/core')['pausableWatch']>
     readonly provide: UnwrapRef<typeof import('vue')['provide']>
     readonly provideLocal: UnwrapRef<typeof import('@vueuse/core')['provideLocal']>
@@ -489,6 +530,8 @@ declare module 'vue' {
     readonly refDefault: UnwrapRef<typeof import('@vueuse/core')['refDefault']>
     readonly refThrottled: UnwrapRef<typeof import('@vueuse/core')['refThrottled']>
     readonly refWithControl: UnwrapRef<typeof import('@vueuse/core')['refWithControl']>
+    readonly refreshKey: UnwrapRef<typeof import('./hooks/usePageRefresh')['refreshKey']>
+    readonly refreshMode: UnwrapRef<typeof import('./hooks/usePageRefresh')['refreshMode']>
     readonly resolveComponent: UnwrapRef<typeof import('vue')['resolveComponent']>
     readonly resolveRef: UnwrapRef<typeof import('@vueuse/core')['resolveRef']>
     readonly resolveUnref: UnwrapRef<typeof import('@vueuse/core')['resolveUnref']>
@@ -507,12 +550,14 @@ declare module 'vue' {
     readonly syncRef: UnwrapRef<typeof import('@vueuse/core')['syncRef']>
     readonly syncRefs: UnwrapRef<typeof import('@vueuse/core')['syncRefs']>
     readonly templateRef: UnwrapRef<typeof import('@vueuse/core')['templateRef']>
+    readonly testFunction: UnwrapRef<typeof import('./utils/test-tracking')['testFunction']>
     readonly throttledRef: UnwrapRef<typeof import('@vueuse/core')['throttledRef']>
     readonly throttledWatch: UnwrapRef<typeof import('@vueuse/core')['throttledWatch']>
     readonly toRaw: UnwrapRef<typeof import('vue')['toRaw']>
     readonly toReactive: UnwrapRef<typeof import('@vueuse/core')['toReactive']>
     readonly toRef: UnwrapRef<typeof import('vue')['toRef']>
     readonly toRefs: UnwrapRef<typeof import('vue')['toRefs']>
+    readonly toValue: UnwrapRef<typeof import('vue')['toValue']>
     readonly triggerRef: UnwrapRef<typeof import('vue')['triggerRef']>
     readonly tryOnBeforeMount: UnwrapRef<typeof import('@vueuse/core')['tryOnBeforeMount']>
     readonly tryOnBeforeUnmount: UnwrapRef<typeof import('@vueuse/core')['tryOnBeforeUnmount']>
@@ -557,6 +602,7 @@ declare module 'vue' {
     readonly useConfigStore: UnwrapRef<typeof import('./stores/useConfigStore')['useConfigStore']>
     readonly useConfirmDialog: UnwrapRef<typeof import('@vueuse/core')['useConfirmDialog']>
     readonly useConfirmModal: UnwrapRef<typeof import('./hooks/useConfirmModal')['useConfirmModal']>
+    readonly useConsoleLog: UnwrapRef<typeof import('./hooks/useConsoleLog')['useConsoleLog']>
     readonly useCounter: UnwrapRef<typeof import('@vueuse/core')['useCounter']>
     readonly useCssModule: UnwrapRef<typeof import('vue')['useCssModule']>
     readonly useCssVar: UnwrapRef<typeof import('@vueuse/core')['useCssVar']>
@@ -608,6 +654,7 @@ declare module 'vue' {
     readonly useHistoryStore: UnwrapRef<typeof import('./stores/useHistoryStore')['useHistoryStore']>
     readonly useHotkey: UnwrapRef<typeof import('./hooks/useHotkey')['useHotkey']>
     readonly useI18n: UnwrapRef<typeof import('vue-i18n')['useI18n']>
+    readonly useId: UnwrapRef<typeof import('vue')['useId']>
     readonly useIdle: UnwrapRef<typeof import('@vueuse/core')['useIdle']>
     readonly useImage: UnwrapRef<typeof import('@vueuse/core')['useImage']>
     readonly useInfiniteScroll: UnwrapRef<typeof import('@vueuse/core')['useInfiniteScroll']>
@@ -624,6 +671,7 @@ declare module 'vue' {
     readonly useMediaQuery: UnwrapRef<typeof import('@vueuse/core')['useMediaQuery']>
     readonly useMemoize: UnwrapRef<typeof import('@vueuse/core')['useMemoize']>
     readonly useMemory: UnwrapRef<typeof import('@vueuse/core')['useMemory']>
+    readonly useModel: UnwrapRef<typeof import('vue')['useModel']>
     readonly useMonitorStore: UnwrapRef<typeof import('./stores/useMonitorStore')['useMonitorStore']>
     readonly useMounted: UnwrapRef<typeof import('@vueuse/core')['useMounted']>
     readonly useMouse: UnwrapRef<typeof import('@vueuse/core')['useMouse']>
@@ -680,6 +728,7 @@ declare module 'vue' {
     readonly useSwipe: UnwrapRef<typeof import('@vueuse/core')['useSwipe']>
     readonly useTailwindBreakpoints: UnwrapRef<typeof import('./hooks/useTailwindBreakpoints')['useTailwindBreakpoints']>
     readonly useTauriListen: UnwrapRef<typeof import('./hooks/useTauriListen')['useTauriListen']>
+    readonly useTemplateRef: UnwrapRef<typeof import('vue')['useTemplateRef']>
     readonly useTemplateRefsList: UnwrapRef<typeof import('@vueuse/core')['useTemplateRefsList']>
     readonly useTextDirection: UnwrapRef<typeof import('@vueuse/core')['useTextDirection']>
     readonly useTextSelection: UnwrapRef<typeof import('@vueuse/core')['useTextSelection']>

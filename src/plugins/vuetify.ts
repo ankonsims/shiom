@@ -1,7 +1,7 @@
 import { createVuetify } from 'vuetify'
 import { en, zhHans } from 'vuetify/locale'
-import { VTimePicker } from 'vuetify/labs/VTimePicker'
-import { VNumberInput } from 'vuetify/labs/VNumberInput'
+import { VTimePicker } from 'vuetify/components/VTimePicker'
+import { VNumberInput } from 'vuetify/components/VNumberInput'
 import { VDateInput } from 'vuetify/labs/VDateInput'
 import colors from 'vuetify/util/colors'
 
@@ -50,9 +50,13 @@ export const vuetify = createVuetify({
       },
       dark: {
         colors: {
-          primary: '#512DA8',
-          background: '#313131', // uno-card
-          surface: colors.grey.darken3, // uno-card-surface
+          'primary': '#7C4DFF',
+          'background': '#212121',
+          'surface': '#212121',
+          'surface-variant': '#303030',
+          'on-background': '#c9d1d9',
+          'on-surface': '#c9d1d9',
+          'on-surface-variant': '#8b949e',
         },
       },
     },

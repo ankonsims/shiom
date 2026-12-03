@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { getCurrentWindow } from '@tauri-apps/api/window'
-import { appLogDir } from '@tauri-apps/api/path'
 import { attachConsole } from '@tauri-apps/plugin-log'
 import { invoke } from '@tauri-apps/api/core'
 import { open } from '@tauri-apps/plugin-shell'
 import { StateFlags, saveWindowState } from '@tauri-apps/plugin-window-state'
 
 import logo from '@/assets/logo.svg'
+import LogDialog from '@/components/dialog/LogDialog.vue'
+import WelcomeDialog from '@/components/dialog/WelcomeDialog.vue'
 
 const setting = ref(false)
 // const sync = ref(false)
@@ -16,6 +17,8 @@ const importExport = ref(false)
 const extension = ref(false)
 const announcement = ref(false)
 const report = ref(false)
+const logDialog = ref(false)
+const welcome = ref(false)
 
 const isMaximized = ref(false)
 
@@ -34,11 +37,6 @@ const currentWindow = getCurrentWindow()
 if (isProd)
   attachConsole()
 
-async function openLogDir() {
-  const appLogDirPath = await appLogDir()
-  await open(appLogDirPath)
-}
-
 function openDevtools() {
   invoke('open_devtools')
 }
@@ -48,9 +46,7 @@ function jumpToDocument() {
   open(url)
 }
 
-function openXiaohongshu() {
-  open('https://www.xiaohongshu.com/user/profile/66440a7e0000000007004206')
-}
+
 
 async function toggleMaximize() {
   if (isMaximized.value)
@@ -81,7 +77,24 @@ currentWindow.onResized(onDebounceWindowResized)
 
 useHotkey('ctrl+shift+i', openDevtools)
 
-whenever(needPopupAnnouncement, openAnnouncement)
+// 首次启动显示欢迎弹窗
+watch(() => configStore.ready, (ready) => {
+  if (ready && !config.value.welcomeShown) {
+    welcome.value = true
+  }
+}, { immediate: true })
+
+// 欢迎弹窗关闭后标记已显示，然后启动使用教程
+watch(welcome, (val) => {
+  if (!val && configStore.ready && !config.value.welcomeShown) {
+    config.value.welcomeShown = true
+    // 欢迎弹窗关闭后，启动使用教程（如果是首次）
+    // tour 会在 useTour 中自动检测 config.tour 并启动
+  }
+})
+
+// 非首次启动时，直接显示公告
+whenever(() => needPopupAnnouncement.value && config.value.welcomeShown, openAnnouncement)
 </script>
 
 <template>
@@ -89,26 +102,27 @@ whenever(needPopupAnnouncement, openAnnouncement)
   <div data-tauri-drag-region flex h-full select-none justify-between items-center>
     <div flex>
       <img :src="logo" object-contain width="20" height="20" alt="logo" mx-4>
+      <v-btn variant="text" @click="setting = true">
+        {{ $t('titleBar.setting') }}
+      </v-btn>
       <v-menu>
         <template #activator="{ props }">
           <v-btn variant="text" v-bind="props">
-            {{ $t('titleBar.view.desc') }}
+            {{ $t('titleBar.preference.desc') }}
           </v-btn>
         </template>
         <v-list min-width="150">
-          <v-list-item value="titleBar.view.setting" :title="$t('titleBar.view.setting')" @click="setting = true" />
-          <!-- <v-list-item v-if="isDev" value="titleBar.view.sync" :title="$t('titleBar.view.sync')" @click="sync = true" /> -->
-          <v-list-item value="titleBar.view.history" :title="$t('titleBar.view.history')" @click="history = true" />
+          <!-- <v-list-item v-if="isDev" value="titleBar.preference.sync" :title="$t('titleBar.preference.sync')" @click="sync = true" /> -->
           <v-list-item
-            value="titleBar.view.importExport" :title="$t('titleBar.view.importExport')"
+            value="titleBar.preference.importExport" :title="$t('titleBar.preference.importExport')"
             @click="importExport = true"
           />
           <v-list-item
-            value="titleBar.view.extension" :title="$t('titleBar.view.extension')"
+            value="titleBar.preference.extension" :title="$t('titleBar.preference.extension')"
             @click="extension = true"
           />
           <v-list-item
-            value="titleBar.view.report" :title="$t('titleBar.view.report')"
+            value="titleBar.preference.report" :title="$t('titleBar.preference.report')"
             @click="report = true"
           />
         </v-list>
@@ -120,14 +134,14 @@ whenever(needPopupAnnouncement, openAnnouncement)
           </v-btn>
         </template>
         <v-list min-width="150">
-          <v-list-item value="titleBar.help.about" :title="$t('titleBar.help.about')" @click="about = true" />
+          <v-list-item value="titleBar.help.about" :title="$t('titleBar.help.about')" @click="welcome = true" />
           <v-list-item value="titleBar.help.tour" :title="$t('titleBar.help.tour')" @click="config.tour = true" />
           <v-list-item
             value="titleBar.help.changelog" :title="$t('titleBar.help.changelog')"
             @click="changelog = true"
           />
           <v-divider my-1 />
-          <v-list-item value="titleBar.help.log" :title="$t('titleBar.help.log')" @click="openLogDir" />
+          <v-list-item value="titleBar.help.log" :title="$t('titleBar.help.log')" @click="logDialog = true" />
           <v-list-item value="titleBar.help.devtools" :title="$t('titleBar.help.devtools')" @click="openDevtools" />
           <v-divider my-1 />
           <v-list-item value="titleBar.help.problem" :title="$t('titleBar.help.problem')" @click="jumpToDocument">
@@ -149,25 +163,9 @@ whenever(needPopupAnnouncement, openAnnouncement)
         <v-list min-width="150">
           <v-list-item
             value="titleBar.announcement.message" :title="$t('titleBar.announcement.message')"
-            @click="openAnnouncement"
-          >
-            <template v-if="hasNewAnnouncement" #append>
-              <v-badge color="red" dot>
-                <div i-mdi:bell-outline text-4 />
-              </v-badge>
-            </template>
-          </v-list-item>
-          <template v-if="config.locale == 'zh-CN'">
-            <v-divider my-1 />
-            <v-list-item
-              value="titleBar.announcement.xiaohongshu" :title="$t('titleBar.announcement.xiaohongshu')"
-              @click="openXiaohongshu"
-            >
-              <template #append>
-                <div i-mdi:link-variant text-4 />
-              </template>
-            </v-list-item>
-          </template>
+            @click="welcome = true; announcementStore.readFinish()"
+          />
+
         </v-list>
       </v-menu>
     </div>
@@ -191,5 +189,7 @@ whenever(needPopupAnnouncement, openAnnouncement)
     <extension-dialog v-model:visible="extension" />
     <announcement-dialog v-model:visible="announcement" />
     <report-dialog v-model:visible="report" />
+    <log-dialog v-model:visible="logDialog" />
+    <welcome-dialog v-model:visible="welcome" />
   </div>
 </template>

@@ -7,7 +7,8 @@ import { db } from '@/modules/database'
 import type { InsertProgram } from '@/modules/database'
 import { useConfirmModal } from '@/hooks/useConfirmModal'
 
-type ProgramForm = Pick<InsertProgram, 'name' | 'color' | 'path'>
+// Form uses boolean for checkbox, but db stores number
+type ProgramForm = Pick<InsertProgram, 'name' | 'color' | 'path'> & { useTitle?: boolean; showTitle?: boolean; filterRules?: string }
 
 interface SelectProgramDimension {
   programId: number
@@ -47,7 +48,7 @@ const filterList = ref<Array<Program & { checked: boolean }>>([])
 const dimensionList = ref<Array<SelectProgramDimension>>([])
 const isAdmin = ref(false)
 
-const { open, close, setModelValue } = useFormModal<ProgramForm>(
+const { open, close, setModelValue, formValue } = useFormModal<ProgramForm>(
   () => ({
     attrs: {
       title: t('program.update'),
@@ -68,14 +69,50 @@ const { open, close, setModelValue } = useFormModal<ProgramForm>(
             key: 'path',
             label: t('program.path'),
           },
+          {
+            type: 'checkbox',
+            key: 'useTitle',
+            label: t('program.useTitle'),
+            props: {
+              hint: t('program.useTitleHint'),
+            },
+          },
+          {
+            type: 'checkbox',
+            key: 'showTitle',
+            label: t('program.showTitle'),
+            props: {
+              hint: t('program.showTitleHint'),
+            },
+          },
+          {
+            type: 'textarea',
+            key: 'filterRules',
+            label: t('program.filterRules'),
+            props: {
+              hint: t('program.filterRulesHint'),
+              persistentHint: true,
+              persistentPlaceholder: true,
+              placeholder: t('program.filterRulesPlaceholder'),
+              rows: 8,
+              autoGrow: true,
+            },
+          },
         ],
       },
       schema: z => z.object({
         name: z.string().min(1),
         color: z.string().length(7),
         path: z.string().min(1),
+        useTitle: z.boolean().optional(),
+        showTitle: z.boolean().optional(),
+        filterRules: z.string().optional(),
       }),
       async onConfirm(v, setErrors) {
+        // 如果不记录窗口标题，则也不显示
+        if (!v.useTitle) {
+          v.showTitle = false
+        }
         try {
           await handleUpdate(v)
         }
@@ -116,7 +153,14 @@ function showUpdateForm(id: number) {
   if (!program)
     return
 
-  setModelValue(program)
+  setModelValue({
+    name: program.name,
+    color: program.color,
+    path: program.path,
+    useTitle: (program.useTitle ?? 1) === 1,  // convert number to boolean for checkbox
+    showTitle: (program.showTitle ?? 1) === 1,
+    filterRules: program.filterRules || '',
+  })
   open()
 }
 
@@ -127,7 +171,17 @@ function buildUpdateFn() {
       id = updateId
     },
     handleUpdate: (program: ProgramForm) => {
-      return db.program.update(id, program)
+      // Convert boolean to number for database
+      // If useTitle is false, showTitle must also be false
+      const useTitle = program.useTitle ? 1 : 0
+      const showTitle = program.useTitle && program.showTitle ? 1 : 0
+      const updateData = {
+        ...program,
+        useTitle,
+        showTitle,
+        filterRules: program.filterRules || '',
+      }
+      return db.program.update(id, updateData)
     },
   }
 }
@@ -137,7 +191,13 @@ async function handleCreateProgram(program: Program) {
 }
 
 async function handleSelect() {
-  const result = await Promise.allSettled(filterList.value.filter(i => i.checked).map(handleCreateProgram))
+  const checkedList = filterList.value.filter(i => i.checked)
+  // 如果没有选择任何程序，直接关闭对话框
+  if (checkedList.length === 0) {
+    filtering.value = false
+    return
+  }
+  const result = await Promise.allSettled(checkedList.map(handleCreateProgram))
   const vaild = result.every(i => i.status == 'fulfilled')
   if (!vaild) {
     const first = result.find(i => i.status == 'rejected')! as any

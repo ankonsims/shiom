@@ -37,6 +37,23 @@ html, body {
   background-color: #a8bbbf;
 }
 
+// 暗色模式滚动条
+.v-theme--dark {
+  ::-webkit-scrollbar-thumb {
+    background-color: #30363d;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #484f58;
+  }
+  ::selection {
+    background-color: rgba(56, 139, 253, 0.4);
+  }
+  // 暗色模式卡片边框效果（替代阴影）
+  .v-card {
+    border: 1px solid #30363d !important;
+  }
+}
+
 * {
   text-transform: none !important;
 }
@@ -48,4 +65,38 @@ html, body {
 // vuetify style
 input {
   background-color: inherit;
+}
+
+// 让 textarea 的 hint 支持多行显示
+.v-textarea .v-input__details .v-messages__message {
+  white-space: pre-line;
+}
+
+// 表单中 checkbox 的间距调整（更紧凑）
+form .v-checkbox {
+  margin-bottom: -16px;
+}
+
+// textarea 的 label 样式调整
+.v-textarea {
+  margin-top: 8px;
+  
+  .v-field__field {
+    // 让 placeholder 和 label 之间有更多间距
+    padding-top: 8px;
+  }
+  
+  // label 字体稍大
+  .v-label {
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+
+// 禁用 grid-layout-plus 的过渡动画，避免页面切换时的滑动效果
+.vgl-layout {
+  .vgl-item {
+    transition: none !important;
+  }
 }

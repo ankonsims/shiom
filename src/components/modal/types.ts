@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'vue-component-type-helpers'
-import type { VAutocomplete, VCheckbox, VColorPicker, VSelect, VTextField } from 'vuetify/components'
+import type { VAutocomplete, VCheckbox, VColorPicker, VSelect, VTextField, VTextarea } from 'vuetify/components'
 import type { z as Zod, ZodObject } from 'zod'
 
 import type NestedMenu from '../shared/NestedMenu.vue'
@@ -8,6 +8,7 @@ import type DatetimePicker from '../form/DatetimePicker.vue'
 
 export interface FormItemProps {
   textField: ComponentProps<typeof VTextField>
+  textarea: ComponentProps<typeof VTextarea>
   colorPicker: ComponentProps<typeof VColorPicker>
   select: ComponentProps<typeof VSelect>
   autocomplete: ComponentProps<typeof VAutocomplete>

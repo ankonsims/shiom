@@ -18,6 +18,9 @@ const { getGroupList: getObsidianGroupList } = useObsidian()
 
 const statusBarText = ref('')
 
+// 计算是否有筛选条件
+const hasFilter = computed(() => !!categoryVModel.value)
+
 const categoryOptions = computed(() => [
   {
     title: t('timeline.plan'),
@@ -158,13 +161,25 @@ function openFilterForm() {
   open()
 }
 
+function clearFilter() {
+  categoryVModel.value = undefined
+  idVModel.value = undefined
+  statusBarText.value = ''
+}
+
 function setStatusBarText(categoryItemOptions: CategoryItemOptions, filter: Filter) {
   statusBarText.value = ''
-  if (filter.category)
-    statusBarText.value = categoryOptions.value.find(i => i.value == filter.category)!.title
+  if (filter.category) {
+    const category = categoryOptions.value.find(i => i.value == filter.category)
+    if (category)
+      statusBarText.value = category.title
+  }
 
-  if (filter.id)
-    statusBarText.value += ` / ${categoryItemOptions.find(i => i.value == filter.id)!.title}`
+  if (filter.id) {
+    const item = categoryItemOptions.find(i => i.value == filter.id)
+    if (item)
+      statusBarText.value += ` / ${item.title}`
+  }
 }
 
 async function init() {
@@ -180,13 +195,18 @@ init()
 
 defineExpose({
   openFilterForm,
+  clearFilter,
 })
 </script>
 
 <template>
   <status-bar-teleport :xs="false">
     <status-bar-button
-      v-if="statusBarText" :tooltip="$t('statusBar.timeline.filter.tooltip')" :text="statusBarText"
+      v-if="hasFilter" :tooltip="$t('statusBar.timeline.filter.clear')" text=""
+      icon="i-mdi:filter-remove-outline" @click="clearFilter"
+    />
+    <status-bar-button
+      v-if="hasFilter" :tooltip="$t('statusBar.timeline.filter.tooltip')" :text="statusBarText"
       icon="i-mdi:filter-outline" @click="openFilterForm"
     />
   </status-bar-teleport>

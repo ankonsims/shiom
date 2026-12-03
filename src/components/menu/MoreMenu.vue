@@ -11,24 +11,38 @@ const props = withDefaults(defineProps<{
 
 const id = nanoid()
 
-function show(show: boolean) {
+// 记录这个菜单属于哪个路由
+const route = useRoute()
+const bindRoute = route.path
+
+// 根据当前路由判断是否显示
+const isActive = computed(() => route.path === bindRoute)
+
+function show(showMenu: boolean) {
   emitter.emit('toggle-more-menu', {
     id,
-    show,
+    show: showMenu,
   })
 }
 
-show(true)
+// 监听 isActive 变化来控制菜单按钮显示
+watch(isActive, (active) => {
+  show(active && props.visible)
+}, { immediate: true })
+
+watch(() => props.visible, (visible) => {
+  if (isActive.value) {
+    show(visible)
+  }
+})
 
 onUnmounted(() => {
   show(false)
 })
-
-watch(() => props.visible, show)
 </script>
 
 <template>
-  <v-menu activator="#more-menu" location="right" offset="20" min-width="150">
+  <v-menu v-if="isActive" activator="#more-menu" location="right" offset="20" min-width="150">
     <slot />
   </v-menu>
 </template>

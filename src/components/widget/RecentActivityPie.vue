@@ -4,8 +4,12 @@ import type { EChartsOption } from 'echarts'
 
 import { db } from '@/modules/database'
 import type { SelectActivity, SelectNote } from '@/modules/database'
+import { refreshKey, refreshMode } from '@/hooks/usePageRefresh'
 
-const { position, theme } = useEcharts()
+const configStore = useConfigStore()
+const { config } = storeToRefs(configStore)
+
+const { theme, getTooltipPosition, fontFamily } = useEcharts()
 const { formatHHmmss } = useDateFns()
 const { t } = useI18n()
 
@@ -50,6 +54,13 @@ const list = computed(() => {
 })
 
 async function init() {
+  // reset 模式：先清空数据，让数据"长出来"
+  if (refreshMode.value === 'reset') {
+    noteList.value = []
+    activityList.value = []
+    await nextTick()
+  }
+
   const end = new Date().getTime()
   const start = subDays(startOfDay(end), 6).getTime()
     ;[noteList.value, activityList.value] = await Promise.all([
@@ -66,28 +77,31 @@ async function init() {
 
 const option = computed<EChartsOption>(() => {
   return {
-    title: {
-      text: t('widget.recentActivityPie.title'),
-      textStyle: {
-        fontSize: 14,
-        fontWeight: 'normal',
-      },
+    animation: config.value.chartAnimation ?? true,
+    textStyle: {
+      fontFamily: fontFamily.value,
     },
     legend: {
-      orient: 'vertical',
-      left: 'left',
-      top: 30,
+      orient: 'horizontal',
+      left: 'center',
+      bottom: 4,
       selectedMode: false,
       textStyle: {
         overflow: 'truncate',
-        width: 160,
+        width: 120,
       },
-      data: list.value.slice(0, 12).map(({ name }) => name),
+      itemWidth: 10,
+      itemHeight: 10,
+      itemGap: 12,
+      data: list.value.slice(0, 6).map(({ name }) => name),
+      formatter: (name: string) => name,
     },
     tooltip: {
       borderColor: 'transparent',
-      position,
-      extraCssText: 'max-width:80%;',
+      appendToBody: true,
+      confine: false,
+      position: getTooltipPosition,
+      extraCssText: 'max-width:300px; background-color: rgba(255, 255, 255, 0.6); backdrop-filter: blur(8px);',
       formatter(params) {
         const { marker, value, name } = params
         const [time, ratio] = value
@@ -98,12 +112,13 @@ const option = computed<EChartsOption>(() => {
       {
         type: 'pie',
         itemStyle: {
-          borderRadius: 5,
+          borderRadius: 4,
         },
         label: {
           show: false,
         },
-        center: ['60%', '50%'],
+        radius: ['30%', '65%'],
+        center: ['50%', '45%'],
         data: list.value.map(({ value, name, color, ratio }) => ({
           value: [value, ratio],
           name,
@@ -117,8 +132,19 @@ const option = computed<EChartsOption>(() => {
 })
 
 init()
+
+// 监听页面刷新 key
+watch(() => refreshKey.value, () => {
+  init()
+})
 </script>
 
 <template>
-  <vue-echarts :option="option" autoresize :theme="theme" />
+  <div class="relative h-full">
+    <!-- 外部标题，z-index 降低避免遮挡操作按钮 -->
+    <div class="absolute top-0 left-2 right-16 z-1 flex items-center h-7">
+      <span class="text-sm font-bold shrink-0">{{ $t('widget.recentActivityPie.title') }}</span>
+    </div>
+    <vue-echarts class="w-full h-full" :option="option" autoresize :theme="theme" />
+  </div>
 </template>

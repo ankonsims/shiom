@@ -17,8 +17,9 @@
  * under the License.
  */
 
-const contrastColor = '#B9B8CE'
-const backgroundColor = '#424242'
+const contrastColor = '#c9d1d9'
+const backgroundColor = '#212121'
+const surfaceColor = '#212121'
 const axisCommon = function () {
   return {
     axisLine: {
@@ -28,7 +29,7 @@ const axisCommon = function () {
     },
     splitLine: {
       lineStyle: {
-        color: '#484753',
+        color: '#30363d',
       },
     },
     splitArea: {
@@ -38,7 +39,7 @@ const axisCommon = function () {
     },
     minorSplitLine: {
       lineStyle: {
-        color: '#20203B',
+        color: '#21262d',
       },
     },
   }
@@ -94,47 +95,47 @@ export const theme = {
     },
   },
   dataZoom: {
-    borderColor: '#71708A',
+    borderColor: '#30363d',
     textStyle: {
       color: contrastColor,
     },
     brushStyle: {
-      color: 'rgba(135,163,206,0.3)',
+      color: 'rgba(56,139,253,0.3)',
     },
     handleStyle: {
-      color: '#353450',
-      borderColor: '#C5CBE3',
+      color: '#21262d',
+      borderColor: '#8b949e',
     },
     moveHandleStyle: {
-      color: '#B0B6C3',
+      color: '#8b949e',
       opacity: 0.3,
     },
-    fillerColor: 'rgba(135,163,206,0.2)',
+    fillerColor: 'rgba(56,139,253,0.2)',
     emphasis: {
       handleStyle: {
-        borderColor: '#91B7F2',
-        color: '#4D587D',
+        borderColor: '#58a6ff',
+        color: '#30363d',
       },
       moveHandleStyle: {
-        color: '#636D9A',
+        color: '#8b949e',
         opacity: 0.7,
       },
     },
     dataBackground: {
       lineStyle: {
-        color: '#71708A',
+        color: '#30363d',
         width: 1,
       },
       areaStyle: {
-        color: '#71708A',
+        color: '#30363d',
       },
     },
     selectedDataBackground: {
       lineStyle: {
-        color: '#87A3CE',
+        color: '#58a6ff',
       },
       areaStyle: {
-        color: '#87A3CE',
+        color: '#58a6ff',
       },
     },
   },
@@ -157,7 +158,7 @@ export const theme = {
   },
   calendar: {
     itemStyle: {
-      color: backgroundColor,
+      color: surfaceColor,
     },
     dayLabel: {
       color: contrastColor,

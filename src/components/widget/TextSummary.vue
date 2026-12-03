@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { isAfter, isSameDay, subDays } from 'date-fns'
 import { type SelectActivity, type SelectNote, type SelectOverview, db } from '@/modules/database'
+import { refreshKey } from '@/hooks/usePageRefresh'
 
 const props = defineProps<{
   data: SelectOverview['data']
@@ -47,7 +48,6 @@ const lastMonthAverage = computed(() => {
 })
 
 async function init() {
-  noteList.value = activityList.value = []
   const { query } = props.data
   if (!query)
     return
@@ -95,6 +95,11 @@ watch(() => props.data, () => {
 }, {
   deep: true,
   immediate: true,
+})
+
+// 监听页面刷新 key
+watch(() => refreshKey.value, () => {
+  init()
 })
 </script>
 

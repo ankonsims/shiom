@@ -68,6 +68,9 @@ export function useFormModal<
           model.value = {}
           setModelValue({})
         },
+        onCancel() {
+          modal.close()
+        },
         onAfterConfirm() {
           promise.resolve()
         },
@@ -92,7 +95,7 @@ export function useFormModal<
   }
 
   const unwatchSource = watchDeep(() => source(model.value, modalValue.value), (v) => {
-    const values = modal.options.attrs?.form.values
+    const values = (modal.options.attrs as any)?.form.values
     if (Object.keys(values || {}).length > 0) {
       for (const key in values) {
         if (!deepEqual(values[key], model.value[key]))
@@ -123,7 +126,10 @@ export function useFormModal<
   })
 
   function setModelValue(values: Partial<T>) {
-    const validKeys = (modal.options.attrs?.form.fields || []).map(({ key }) => key)
+      const {
+    // @ts-ignore
+    validKeys = ((modal.options.attrs as any)?.form.fields || []).map(({ key }) => key),
+  } = options
     const newOptions = mergeOptions(
       {
         attrs: modal.options.attrs,

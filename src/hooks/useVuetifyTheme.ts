@@ -18,7 +18,9 @@ export function useVuetifyColorMode() {
   })
 
   watchImmediate(mode, (v) => {
-    theme.global.name.value = v
+    theme.global.name.value = v === 'auto' 
+      ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : v
   })
 
   watch(() => config.value.themeColor, (v) => {

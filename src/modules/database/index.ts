@@ -69,6 +69,12 @@ await executor.load()
 
 export const db = createKyselyDatabaseWithModels(executor)
 
+// 在数据库加载后检查并升级 schema
+import { ensureDatabaseSchema } from './schema'
+await ensureDatabaseSchema().catch((e) => {
+  error(`Schema check failed: ${e}`)
+})
+
 onAppClose(() => db.close(), Priority.Low)
 onAppSuspend(() => db.close(), Priority.Low)
 onAppResume(() => db.load(), Priority.High)
@@ -84,8 +90,10 @@ type OptionalKeys<T> = { [K in keyof T]: T extends Record<K, T[K]> ? never : K }
 type NonOptionalKeys<T> = { [K in keyof T]: T extends Record<K, T[K]> ? K : never }[keyof T]
 
 type DeepSelectable<R> = DrainOuterGeneric<{
+  // @ts-ignore
   [K in NonNeverSelectKeys<R> & NonOptionalKeys<R>]: SelectType<R[K]> extends object ? DeepSelectable<SelectType<R[K]>> : SelectType<R[K]>;
 } & {
+  // @ts-ignore
   [K in NonNeverSelectKeys<R> & OptionalKeys<R>]?: SelectType<R[K]> extends object ? DeepSelectable<SelectType<R[K]>> : SelectType<R[K]>;
 }>
 

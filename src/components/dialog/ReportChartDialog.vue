@@ -24,7 +24,7 @@ const props = defineProps<{
 const IGNORE_VALUE = 1
 
 const { visible: visibleVModel } = useVModels(props)
-const { theme } = useEcharts()
+const { theme, fontFamily } = useEcharts()
 const { formatHHmmss, formatYYYYmmdd } = useDateFns()
 const { t } = useI18n()
 const { success, error } = useNotify()
@@ -84,6 +84,9 @@ function getBarOption(list: Array<Item>, title: string, formatValue: (value: num
   })
   const hasImage = list.some(i => i.image)
   return {
+    textStyle: {
+      fontFamily: fontFamily.value,
+    },
     title: {
       text: title,
     },
@@ -206,6 +209,9 @@ function caclTextWidth() {
 
 function getPipeOption(list: Array<Item>, title: string) {
   return {
+    textStyle: {
+      fontFamily: fontFamily.value,
+    },
     title: {
       text: title,
     },
@@ -342,7 +348,7 @@ async function save() {
 </script>
 
 <template>
-  <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.view.report')" class="w-[80%]!">
+  <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.preference.report')" class="w-[80%]!">
     <v-card-text ref="chart" class="sm:max-h-[600px] space-y-4 !pt-0" :class="loading ? '' : 'overflow-y-auto'">
       <div class="sticky top-0 bg-white z-1 pt-4">
         <div class="text-center font-bold text-[28px]">

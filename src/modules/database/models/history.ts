@@ -1,6 +1,6 @@
 import { type Insertable, type Kysely, sql } from 'kysely'
 import { jsonBuildObject } from 'kysely/helpers/sqlite'
-import psl from 'psl'
+import * as psl from 'psl'
 
 import type { DB, History as TransformHistory } from '../transform-types'
 import { Model, get, injectModel, set } from './model'
@@ -117,5 +117,27 @@ export class History extends Model<TransformHistory> {
         count,
       }
     })
+  }
+
+  /**
+   * 根据标题查找最近的历史记录，返回 URL 和域名信息
+   * 用于浏览器窗口标题识别
+   */
+  @get()
+  findByTitle(title: string) {
+    return this.kysely
+      .with('d', () => this.#domain.select())
+      .selectFrom(['history', 'd'])
+      .where('history.deletedAt', '=', 0)
+      .where('history.title', '=', title)
+      .whereRef('history.domainId', '=', 'd.id')
+      .select([
+        'history.url',
+        'history.title',
+        'd.name as domainName',
+        'd.pattern as domainPattern',
+      ])
+      .orderBy('history.lastVisited', 'desc')
+      .limit(1)
   }
 }

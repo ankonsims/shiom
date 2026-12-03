@@ -62,34 +62,40 @@ model Note {
 }
 
 model Program {
-  id         Int                @id @default(autoincrement())
-  name       String
-  color      String
-  path       String
-  icon       String
-  platform   String
-  sort       Int                @default(0)
-  hidden     Boolean            @default(false)
-  deleted_at Int                @default(0)
-  created_at Int                @default(dbgenerated("(ROUND((julianday('now') - 2440587.5) * 86400000))"))
-  updated_at Int                @default(dbgenerated("(ROUND((julianday('now') - 2440587.5) * 86400000))"))
-  activities Activity[]
-  remarks    Remark[]
-  dimensions DimensionProgram[]
+  id           Int                @id @default(autoincrement())
+  name         String
+  color        String
+  path         String
+  icon         String
+  platform     String
+  sort         Int                @default(0)
+  hidden       Boolean            @default(false)
+  use_title    Boolean            @default(true)
+  show_title   Boolean            @default(true)
+  filter_rules String             @default("")
+  deleted_at   Int                @default(0)
+  created_at   Int                @default(dbgenerated("(ROUND((julianday('now') - 2440587.5) * 86400000))"))
+  updated_at   Int                @default(dbgenerated("(ROUND((julianday('now') - 2440587.5) * 86400000))"))
+  activities   Activity[]
+  remarks      Remark[]
+  dimensions   DimensionProgram[]
 
   @@unique([path, deleted_at])
   @@map("program")
 }
 
 model Activity {
-  id         Int     @id @default(autoincrement())
-  start      Int
-  end        Int
-  program_id Int
-  deleted_at Int     @default(0)
-  created_at Int     @default(dbgenerated("(ROUND((julianday('now') - 2440587.5) * 86400000))"))
-  updated_at Int     @default(dbgenerated("(ROUND((julianday('now') - 2440587.5) * 86400000))"))
-  program    Program @relation(fields: [program_id], references: [id])
+  id             Int     @id @default(autoincrement())
+  start          Int
+  end            Int
+  title          String  @default("")
+  original_title String?
+  url            String?
+  program_id     Int
+  deleted_at     Int     @default(0)
+  created_at     Int     @default(dbgenerated("(ROUND((julianday('now') - 2440587.5) * 86400000))"))
+  updated_at     Int     @default(dbgenerated("(ROUND((julianday('now') - 2440587.5) * 86400000))"))
+  program        Program @relation(fields: [program_id], references: [id])
 
   @@map("activity")
 }

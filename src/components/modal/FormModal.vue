@@ -15,7 +15,7 @@ defineProps<{
   schema: BuildSchemaObject
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
   (e: 'confirm', values: T, setErrors: (fields) => void): void
   (e: 'closed'): void
   (e: 'cancel'): void
@@ -27,6 +27,47 @@ defineEmits<{
 const formId = `form-${nanoid()}`
 
 const formFactory = ref<ComponentExposed<typeof FormFactory>>()
+
+// 窗口大小档位 - 从 localStorage 读取记忆的大小
+const MODAL_SIZE_KEY = 'shion-modal-size-index'
+const sizeOptions = [
+  { label: 'S', width: '400px', maxHeight: '50vh' },
+  { label: 'M', width: '500px', maxHeight: '65vh' },
+  { label: 'L', width: '600px', maxHeight: '80vh' },
+  { label: 'XL', width: '720px', maxHeight: '90vh' },
+]
+
+function getSavedSizeIndex(): number {
+  try {
+    const saved = localStorage.getItem(MODAL_SIZE_KEY)
+    if (saved !== null) {
+      const index = parseInt(saved, 10)
+      if (index >= 0 && index < sizeOptions.length) {
+        return index
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return 2 // 默认 L 档位
+}
+
+const currentSizeIndex = ref(getSavedSizeIndex())
+const currentSize = computed(() => sizeOptions[currentSizeIndex.value])
+
+function cycleSize() {
+  currentSizeIndex.value = (currentSizeIndex.value + 1) % sizeOptions.length
+  try {
+    localStorage.setItem(MODAL_SIZE_KEY, String(currentSizeIndex.value))
+  } catch {
+    // ignore
+  }
+}
+
+function closeModal() {
+  emit('cancel')
+  emit('afterCancel')
+}
 </script>
 
 <template>
@@ -36,12 +77,35 @@ const formFactory = ref<ComponentExposed<typeof FormFactory>>()
     content-transition="dialog-transition"
     flex justify-center items-center
     @closed="$emit('closed')"
-    @click-outside="() => {
-      $emit('cancel')
-      $emit('afterCancel')
-    }"
+    @click-outside="closeModal"
   >
-    <v-card :title="title" max-height="360" class="w-[90vw] sm:w-[400px]">
+    <v-card 
+      :title="title" 
+      :style="{ width: currentSize.width, maxWidth: '90vw', maxHeight: currentSize.maxHeight }"
+    >
+      <!-- 窗口控制按钮 -->
+      <template #append>
+        <div class="flex items-center gap-1">
+          <v-btn
+            icon
+            size="x-small"
+            variant="text"
+            :title="$t('modal.size', { size: currentSize.label })"
+            @click="cycleSize"
+          >
+            <v-icon size="18">mdi-resize</v-icon>
+          </v-btn>
+          <v-btn
+            icon
+            size="x-small"
+            variant="text"
+            :title="$t('modal.close')"
+            @click="closeModal"
+          >
+            <v-icon size="18">mdi-close</v-icon>
+          </v-btn>
+        </div>
+      </template>
       <v-card-text class="overflow-auto!">
         <FormFactory
           ref="formFactory"

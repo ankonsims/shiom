@@ -36,6 +36,9 @@ pub enum Error {
 
     #[error(transparent)]
     GrepMatcher(#[from] grep::matcher::NoError),
+
+    #[error(transparent)]
+    SeaOrm(#[from] sea_orm::DbErr),
 }
 
 impl Serialize for Error {

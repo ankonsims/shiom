@@ -30,7 +30,7 @@ async function openFileDialog() {
 </script>
 
 <template>
-  <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.view.extension')" class="w-[700px]!">
+  <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.preference.extension')" class="w-[700px]!">
     <v-card-text class="h-[400px] flex">
       <v-tabs v-model="tab" color="primary" direction="vertical" class="w-[130px] py-2">
         <v-tab :text="$t('extension.tab.dandanplay')" value="dandanplay" />

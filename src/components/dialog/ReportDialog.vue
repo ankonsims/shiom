@@ -106,7 +106,7 @@ watchEffect(() => {
 </script>
 
 <template>
-  <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.view.report')">
+  <advanced-dialog v-model:visible="visibleVModel" :title="$t('titleBar.preference.report')">
     <v-card-text class="sm:max-h-[400px]" overflow-y-auto>
       <v-list lines="two">
         <v-list-item :title="$t('report.select.title')">

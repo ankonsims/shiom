@@ -28,35 +28,111 @@ config:
   timelineMinMinute: 最小时间
   timelineGroupGapMinute: 分组间隔
   timeblockMinMinute: 最小时间
+  timeblockMaxParallel: 最大并行数
   themeColor: 主题色
   colorMode: 主题模式
   watcherWhitelist: 自动监听白名单
+  watcherTimeout: 活动超时时间
   faviconService: 图标获取
   scheduledExport: 定时导出数据
   scheduledExportPath: 路径
   scheduledExportPeriod: 周期
+  timeblockMergeMinutes: 合并间隔
+  timelineMergeMinutes: 时间线合并间隔
+  autoRefreshInterval: 自动刷新
+  refreshOnFocus: 窗口焦点刷新
+  heatmapCellGap: 热力图格子间距
+  widgetGap: 模块间距
+  widgetPadding: 模块内边距
+  minActivityDuration: 最小记录时长
+  fontFamilyCN: 中文字体
+  fontFamilyEN: 英文字体
+  chartAnimation: 图表动画
+  consoleLogEnabled: 启用控制台日志收集
+  consoleLogPath: 日志保存目录
+  consoleLogAutoSaveOnExit: 关闭时自动保存日志
+  resetWelcome: 重置欢迎状态
+  matlabTracking: MATLAB 追踪
+  matlabTrackingEnabled: 启用 MATLAB 追踪
+  matlabCustomPath: 自定义路径显示
+  matlabPathStartLevel: 路径起始层级
+  matlabPathLevels: 显示层级数量
+  matlabCopyScript: 复制启动脚本
+  browserRecordTitle: 记录浏览器标题
+  browserRecordUrl: 记录具体 URL
+  browserHistoryRetentionDays: 历史记录保留天数
+  browserCleanupHistory: 清理旧数据
   desc:
     timelineMinMinute: 时间线显示时，筛选掉小于当前分钟的片段
     timelineGroupGapMinute: 时间线显示时，分离同类型相隔当前分钟的片段
+    timelineMergeMinutes: 合并同标题且间隔小于当前分钟的活动块（0为关闭）
     watcherWhitelist: 在下列文件夹中且未添加的程序，运行时自动加入监听
+    watcherTimeout: 程序无鼠标、键盘、音频活动超过此时间后停止计时（秒）
     faviconService: 选择时间线中进行网站图标请求的服务提供者
     timeblockMinMinute: 时间块显示时，筛选掉小于当前分钟的片段
+    timeblockMergeMinutes: 时间块显示时，合并同类型且间隔小于当前分钟的片段
+    timeblockMaxParallel: 时间块同一时间最多显示的程序数，0为不限制
+    autoRefreshInterval: 页面自动刷新数据的间隔（分钟），0为关闭
+    refreshOnFocus: 当窗口获得焦点时自动刷新页面数据
+    heatmapCellGap: 热力图格子之间的间距（0-5，默认为2）
+    widgetGap: 概览页模块之间的间距（8-32，默认为20）
+    widgetPadding: 模块白边内部到内容的间距（4-24，默认为16）
+    minActivityDuration: 小于此时长（秒）的活动不显示在详情中（0-60，默认5秒）
     scheduledExportPath: 点击选择保存路径
+    fontFamilyCN: 输入字体名称，如"微软雅黑"，留空使用系统默认
+    fontFamilyEN: 输入字体名称，如"Arial"，留空使用系统默认
+    chartAnimation: 开启后图表会有动画效果
+    consoleLogEnabled: 开启后会收集控制台日志，可在帮助菜单中手动保存
+    consoleLogPath: 点击选择日志保存目录，留空使用默认日志目录
+    consoleLogAutoSaveOnExit: 关闭软件时自动保存收集的控制台日志
+    matlabTrackingEnabled: 启用后可追踪 MATLAB 的工作目录（和 VSCode 格式一致）
+    matlabCustomPath: 关闭时显示工作目录名，开启后可自定义显示层级
+    matlabPathStartLevel: 从根目录往下数第几层开始显示（0=第一层，跳过盘符）
+    matlabPathLevels: 从起始层级开始显示几层目录
+    matlabCopyScript: 复制脚本到 Documents/MATLAB/startup.m 以启用追踪
+    browserRecordTitle: 关闭后浏览器活动只记录程序，不记录具体网页标题
+    browserRecordUrl: 关闭后不记录 URL，也不进行历史匹配（节省存储空间）
+    browserHistoryRetentionDays: 自动清理超过此天数的浏览器历史缓存（0=永久保留）
+    browserCleanupHistory: 立即清理超过保留天数的历史记录和 Activity 中的 URL
     runAsAdmin: 以管理员身份开机启动，提高自动监听获取窗口的权限
     restartService: 更改端口号后，点击重启服务
     checkUpdate: 主动弹出更新弹窗
+    resetWelcome: 重置后下次启动将显示欢迎页面，不会清除任何数据
+    openDataFolder: 打开数据库文件所在的目录
+    fullReset: 删除所有数据和设置并重启应用，此操作不可恢复
   tooltip:
     runAsAdmin: 不推荐开启（运行不稳定）
   tab:
     general: 通用
-    behavior: 行为
     appearance: 外观
+    refresh: 刷新策略
+    behavior: 行为
+    browser: 浏览器
+    plugin: 插件
     export: 导出
     service: 第三方服务
+    init: 初始化
+  openDataFolder: 打开数据目录
+  fullReset: 完全初始化
+  fullResetConfirm:
+    title: 确认完全初始化
+    message: 此操作将删除所有数据和设置，包括监听记录、标签、计划、用户配置等，且无法恢复。确定要继续吗？
+  devResetComplete:
+    title: 初始化完成
+    message: 数据库已删除。由于处于开发模式，请手动关闭并重新运行 pnpm tauri dev 来完成初始化。
   header:
     timeline: 时间线
     timeblock: 时间块
     monitor: 自动监听
+    spacing: 间距
+    font: 字体
+    other: 其他
+    consoleLog: 控制台日志
+    matlab: MATLAB
+    browser: 浏览器记录
+  placeholder:
+    fontFamily: 字体名称
+    consoleLogPath: 使用默认日志目录
   export:
     period:
       day: 日
@@ -111,6 +187,26 @@ error:
   unhandle: '未处理异常({error})'
 message:
   success: 操作成功
+  logSaved: 日志已保存到 {path}
+  logSaveFailed: 日志保存失败
+  logEmpty: 没有收集到日志，请先启用日志收集
+  logCleared: 日志已清空
+  openLogDirFailed: 无法打开日志文件夹
+logDialog:
+  title: 日志管理
+  openLogDir: 打开日志文件夹
+  openLogDirDesc: 查看应用程序日志文件
+  consoleLog: 控制台日志
+  enableCollection: 启用日志收集
+  enableCollectionDesc: 收集控制台输出用于调试
+  autoSaveOnExit: 关闭时自动保存
+  autoSaveOnExitDesc: 退出应用时自动保存收集的日志
+  savePath: 保存目录
+  defaultPath: 使用默认日志目录
+  logCount: 已收集日志
+  logCountDesc: 当前已收集 {count} 条日志
+  saveNow: 立即保存
+  clear: 清空
 note:
   fill:
     title: 填写信息
@@ -124,9 +220,13 @@ note:
 modal:
   submit: 确定
   cancel: 取消
+  confirm: 确定
   prompt: 提示
   confirmDelete: 确定删除吗?
   reset: 重置
+  close: 关闭
+  open: 打开
+  size: '窗口大小: {size}'
 button:
   update: 更改
   remove: 删除
@@ -162,13 +262,26 @@ overview:
   update: 更新展示组件
 monitor:
   filterProgram: 筛选要监听的程序
-  tip: 以下列表为正在运行的程序。以管理员身份运行的程序，其获取和监听，需要以管理员身份重新运行shion才能正常工作
+  tip: 以下列表为正在运行的程序。以管理员身份运行的程序，其获取和监听，需要以管理员身份重新运行 Shiom 才能正常工作
   isAdmin: '是否为管理员: '
 program:
   update: 更新程序
   name: 名称
   color: 颜色
   path: 路径
+  useTitle: 记录窗口标题
+  useTitleHint: 是否记录该软件的窗口标题到数据库
+  showTitle: 显示窗口标题
+  showTitleHint: 是否在界面上显示窗口标题（不记录时无法显示）
+  filterRules: 标题过滤规则
+  filterRulesHint: |-
+    BLOCK A 屏蔽包含A的标题
+    REPLACE A=>B 将A替换为B
+    TITLE A=>B 整个标题替换为B
+  filterRulesPlaceholder: |-
+    BLOCK 学习
+    REPLACE 退学=>学习
+    TITLE 睡觉=>这个年纪你是怎么睡得着的
 activity:
   idle: 空闲
   detail: 展开日志
@@ -227,6 +340,27 @@ notiwind:
 database:
   RAW: '未处理数据库错误: ({message})'
   SQLITE_CONSTRAINT_UNIQUE: 已存在重复值
+history:
+  import:
+    button: 导入数据
+    confirm: 即将导入 {browsers} 的历史数据，确定吗？
+    success: 导入成功
+    error: 导入时出现错误
+    running: 正在导入数据
+    calculating: 计算中...
+    empty: 没有导入的数据
+  tip: 导入的浏览器将自动同步数据
+  cancel:
+    button: 取消同步
+search:
+  tab:
+    activity: 活动标题
+    history: 历史记录
+    moment: 瞬间
+  tip:
+    input: 输入关键词后点击搜索
+    empty: 没有匹配的内容
+    done: 没有更多内容
 hint:
   empty: 暂无数据
   overview: 收集数据, 创建图表
@@ -238,10 +372,69 @@ hint:
   monitor: 点击、浏览, 然后记录
   label: 在计划之下, 细分类型
   dimension: 现在联通一切
+statusBar:
+  timer: 计时中...
+  drag:
+    text: 拖拽
+    tooltip:
+      lock: 锁定
+      unlock: 解锁
+  refresh:
+    text: 刷新
+    tooltip: 刷新页面
+  help:
+    text: 帮助
+    tooltip:
+      manual: 手动记录
+      automatic: 自动记录
+      dimension: 维度管理
+      chart: 图表展示
+      timeline: 时间线展示
+      timeblock: 时间块展示
+  update:
+    text: 新版本已发布
+    tooltip: 点击更新
+  calendar:
+    year: 年
+    month: 月
+    switch:
+      year: 切换到年视图
+      month: 切换到月视图
+  timeline:
+    node:
+      text:
+        compress: 数据压缩
+        decompress: 数据展开
+      tooltip:
+        compress: 压缩
+        decompress: 展开
+    search:
+      text: 搜索
+      tooltip: 搜索并导航
+    filter:
+      tooltip: 筛选类别
+      clear: 清除筛选
+    history:
+      text: 拉取记录
+      tooltip: 浏览器历史
+    historyVisible:
+      text: 浏览器历史
+      tooltip:
+        show: 显示
+        hide: 隐藏
+  moment:
+    search:
+      text: 搜索
+      tooltip: 搜索
+  listMode:
+    text: 列表模式
+    tooltip:
+      show: 显示
+      hide: 隐藏
 titleBar:
-  view:
-    desc: 视图
-    setting: 设置
+  setting: 设置
+  preference:
+    desc: 首选项
     sync: 同步
     history: 浏览器历史记录
     importExport: 导入与导出
@@ -251,7 +444,7 @@ titleBar:
     desc: 帮助
     about: 关于
     tour: 使用教程
-    log: 打开日志文件夹
+    log: 日志管理
     devtools: 打开开发者工具
     changelog: 更新日志
     problem: 常见问题
@@ -268,9 +461,13 @@ timeline:
   dimension: 维度
   filter: 筛选类别
   reset: 重置筛选条件
+  undefined: 类别
 timelineGraph:
   include: '包含{count}项，耗时{totalTime}'
   includeCount: '包含{count}项'
+  activity:
+    filterTip: 点击筛选此程序
+    openUrl: 点击打开网页
   update:
     title: 修改记录
     start: 开始
@@ -284,100 +481,92 @@ timelineGraph:
     compress: 需要先展开分组
     tooltip: 点击打开软件
     wait: 正在打开软件
+    filterTip: 点击筛选此程序
   moment:
     tooltip: 点击打开笔记
 upload:
   webImage: 已过滤不支持的图片类型
   webVideo: 已过滤不支持的视频类型
   invalidType: 不支持{name}类型
+timeblock:
+  today: 今天
+  selectDate: 选择日期
+  titles: 标题
+  more: 更多
+  zoomIn: 放大
+  zoomOut: 缩小
 widget:
   type: 类型
   typeDesc:
-    ACTIVE_STATUS_CALENDAR: 活跃状态日历
+    ACTIVE_STATUS_CALENDAR: 活跃状态热力图
     SINGLE_CATEGORY_BAR: 单独类别柱状图
     TEXT_SUMMARY: 文本总结
-    DAILY_ACTIVIRY: 每日活跃
-    RECENT_ACTIVIRY_PIE: 最近活跃饼状图
+    DAILY_ACTIVIRY: 每日活跃柱状图
+    RECENT_ACTIVIRY_PIE: 近期活跃饼图
     SINGLE_CATEGORY_HEATMAP: 单独类别热力图
+    COMBINED_HEATMAP: 合并程序热力图
+    CUSTOM_COMBINED_HEATMAP: 自定义组合热力图
+    CUSTOM_COMBINED_BAR: 自定义组合柱状图
+    TODAY_ACTIVITY_PIE: 每日活跃饼图
   subtitle:
-    ACTIVE_STATUS_CALENDAR: 近一年每日记录总结
+    ACTIVE_STATUS_CALENDAR: 近一年每日记录总结热力图
     SINGLE_CATEGORY_BAR: 最近每日单项记录柱状图
     TEXT_SUMMARY: 单项类别平均时长
-    DAILY_ACTIVIRY: 24小时内每小时记录
+    DAILY_ACTIVIRY: 24小时内每小时记录柱状图
     RECENT_ACTIVIRY_PIE: 最近几天各项活动占比
     SINGLE_CATEGORY_HEATMAP: 最近每日单项记录热力图
+    COMBINED_HEATMAP: 多个程序合并展示热力图
+    CUSTOM_COMBINED_HEATMAP: 自选软件和窗口统计热力图
+    CUSTOM_COMBINED_BAR: 自选软件和窗口统计柱状图
+    TODAY_ACTIVITY_PIE: 选择日期的活动占比
   column: 占用列数
   row: 占用行数
   singleCategoryBar:
-    table: 数据类别
+    table: 数据表
+    vertical: 垂直
     plan: 计划
     label: 标签
     program: 程序
     dimension: 维度
-    vertical: 垂直排列
+  combinedHeatmap:
+    programs: 选择程序
+    name: 组别名称
+  customCombined:
+    programs: 选择软件
+    programsHint: 可选，不选则统计所有软件
+    windows: 选择窗口
+    windowsHint: 可选，按具体窗口标题统计（如 VSCode 的工作区）
+    name: 自定义名称
+    selectPrefixes: 选择网站
+    selectPrefixesHint: 可选，按浏览器网站前缀统计（如 B站、GitHub）
+  activeStatusCalendar:
+    defaultTitle: 总活跃图
+    days: 天
+    total: 共
+    today: 今日
+    avg: 均
+    day: 天
+  heatmap:
+    timeRange: 时间范围
+    timeRangeOptions:
+      auto: 自动适应
+      month1: 近1个月
+      month3: 近3个月
+      month6: 近6个月
+      year1: 近1年
+    maxHours: 最大小时数
+    maxHoursHint: 达到此时长显示最满颜色（单软件默认6h，合并/日历默认12h）
+    showDetail: 显示窗口详情
+    showDetailHint: 鼠标悬停时显示各窗口持续时长
+    useTitle: 使用窗口标题统计
+    useTitleHint: 开启后按窗口标题分组统计时长，关闭则只统计软件总时长
   textSummary:
-    clockIn: 打卡时长
+    clockIn: 打卡
     day: '{day} 天'
-    average: 平均时长
-    monthAverage: 30天平均
+    average: 平均
+    monthAverage: 近30天平均
   recentActivityPie:
-    title: 近7天总结
-statusBar:
-  timer: 计时中...
-  drag:
-    text: 拖拽
-    tooltip:
-      lock: 锁定
-      unlock: 解锁
-  refresh:
-    text: 刷新
-    tooltip: 刷新页面
-  calendar:
-    year: 年
-    month: 月
-    switch:
-      year: 切换到年
-      month: 切换到月
-  timeline:
-    node:
-      text: 数据分组
-      tooltip:
-        compress: 合并
-        decompress: 展开
-    search:
-      text: 搜索
-      tooltip: 搜索并跳转
-    filter:
-      tooltip: 筛选类别
-    history:
-      text: 拉取记录
-      tooltip: 浏览器历史
-    historyVisible:
-      text: 浏览器历史
-      tooltip:
-        show: 显示
-        hide: 隐藏
-  moment:
-    search:
-      text: 搜索
-      tooltip: 搜索
-  update:
-    text: 新版本已发布
-    tooltip: 点击更新
-  help:
-    text: 帮助
-    tooltip:
-      manual: 手动记录
-      automatic: 自动记录
-      dimension: 维度组织
-      chart: 图表展示
-      timeline: 时间线展示
-      timeblock: 时间块展示
-  listMode:
-    text: 列表模式
-    tooltip:
-      show: 显示
-      hide: 隐藏
+    title: 过去7天汇总
 gridCard:
   move: 移动
 sync:
@@ -388,12 +577,12 @@ sync:
   pulling: 拉取中...
   pushing: 推送中...
   updating: 更新中...
-  mergeConflict: 合并发生冲突，需手动解决
+  mergeConflict: 合并冲突需要手动解决
 tiptap:
-  placeholder: 写些什么...
+  placeholder: 写点什么...
   link:
     edit: 编辑链接
-    remove: 删除链接
+    remove: 移除链接
     enter: 输入链接
     set: 设置链接
   image:
@@ -401,142 +590,122 @@ tiptap:
     center: 居中
     right: 右对齐
 tour:
-  doneBtnText: 结束
+  doneBtnText: 完成
   nextBtnText: 下一步
   prevBtnText: 上一步
   step1:
     title: 开始
-    description: 感谢使用shion, 接下来快速介绍一下。如果碰到疑问, 请查看顶部栏和状态栏的帮助🎉
+    description: 感谢使用 Shiom，让我快速介绍一下。如有疑问，请查看顶栏和状态栏中的帮助。🎉
   step1-1:
     title: 提示
-    description: 软件当前仍处于开发阶段, 使用前你需要知道⚠️
+    description: 软件仍在开发阶段，使用前需要了解 ⚠️
   step2:
     title: 导航栏
-    description: 这里是导航栏, 无需多言🧭
+    description: 这是导航栏，不用多说 🧭
   step3:
-    title: 仔细看清
-    description: 每个页面的操作按钮，都藏在了这里👀
+    title: 仔细看
+    description: 各个页面的操作按钮都在这里隐藏着 👀
   step14:
     title: 状态栏
-    description: 当前页面的快捷操作、状态都在这里👆
+    description: 当前页面的快捷操作和状态都在这里 👆
   step15:
     title: 顶栏
-    description: 软件的设置，还有一大堆配置都在这，不要漏掉了⚙️
+    description: 软件设置和很多配置都在这里，不要错过 ⚙️
   step16:
     title: 结束
     description: 现在开始使用吧🥳
-history:
-  import:
-    button: 导入数据
-    confirm: 即将导入{browsers}的历史数据, 是否确认?
-    success: 导入成功
-    error: 导入出错
-    running: 导入数据中
-    calculating: 计算中...
-    empty: 无导入数据
-  tip: 导入过的浏览器将会自动同步数据
-  cancel:
-    button: 取消同步
-search:
-  tab:
-    history: 浏览器历史
-    moment: 瞬间
-    remark: 备注
-  tip:
-    input: 输入关键字, 点击搜索
-    empty: 没有匹配内容
-    done: 无更多内容
 filePicker:
-  name: 应用程序
-importExport:
-  tip: 导入的数据会直接覆盖现有数据, 记住仅在迁移时使用⚠️
-  import: 导入
-  export: 导出
-  relaunch: 即将重新启动...
-  verify:
-    noMigration: 导入数据存在问题, 请重新在迁移的机器上导出旧数据
-    version: 数据版本不符合, 源数据为{source}, 当前版本为{version}
+  name: 可执行程序
 changelog:
   title: 更新日志
-  empty: 未拉取到更新日志
+  empty: 未获取到更新日志
   checkbox: 升级后不再自动显示日志
   tab:
-    current: 当前
-    all: 所有
+    current: 当前版本
+    all: 全部
 watcherWhitelist:
-  add: 新增
-  remove: 删除
+  add: 添加
+  remove: 移除
   duplicate: 不能重复添加
 refresh:
-  error: 刷新时发生错误
-timeblock:
-  today: 今天
+  error: 刷新时出现错误
 extension:
   tab:
     dandanplay: 弹弹play
     obsidian: Obsidian
   dandanplay:
-    port: 端口号
+    port: 端口
     path: 路径
   obsidian:
-    workspace: 仓库
+    workspace: 知识库
     created: 创建时间
     updated: 更新时间
   desc:
     dandanplay: 点击选择exe文件
     obsidian:
-      workspace: 添加仓库所属的文件夹
-      created: 从文档属性中提取创建时间
-      updated: 从文档属性中提取更新时间
+      workspace: 添加知识库所在的文件夹
+      created: 从 frontmatter 提取创建时间
+      updated: 从 frontmatter 提取更新时间
   tip:
     obsidian:
       duplicate: 不能重复添加
-      invalid: 该文件夹不是obsidian仓库
+      invalid: 此文件夹不是 Obsidian 知识库
 dimensionMark:
   tab:
     label: 标签
     monitor: 监听
 help:
   chart:
-    step1: 创建图表，自由调整种类、位置及大小。还没有数据的话，前往**数据集合**吧
-    step2: 图表的大致介绍可以前往[链接](https://shion.app/zh/guide/display#chart)
+    step1: 创建图表，自由调整类型、位置和大小。如果还没有数据，请前往**数据收集**
+    step2: 图表的一般介绍，请前往 [链接](https://shion.app/guide/display#chart)
   timeline:
-    step1: 时间线细致地记录了一天发生的所有数据，配合右侧的日历随时跳转到其他日期，也可以**点击图标**对数据进行操作
-    step2: 时间线下的底部栏有着许多操作，你可以进行**筛选**、**展开**、**搜索**等等功能
-    step3: 时间线的大致介绍可以前往[链接](https://shion.app/zh/guide/display#timeline)
+    step1: 时间线详细记录一天中发生的所有数据。使用右侧日历随时跳转到其他日期，也可以**点击图标**对数据进行操作
+    step2: 时间线下方的底栏有很多操作，可以进行**筛选**、**展开**、**搜索**等功能
+    step3: 时间线的一般介绍，请前往 [链接](https://shion.app/guide/display#timeline)
   timeblock:
-    step1: 时间块大致展示最近的数据
-    step2: 时间块的大致介绍，可以前往[链接](https://shion.app/zh/guide/display#timeblock)
+    step1: 时间块粗略显示最近的数据
+    step2: 时间块的一般介绍，请前往 [链接](https://shion.app/guide/display#timeblock)
   manual:
-    step1: 你需要先创建一个**计划**，然后在计划之下创建一个**标签**，随后便可以开始进行**记录**
-    step2: 举个例子，你创建了一个**读书**的计划，而一本**具体的书**便是标签，记录则是**一次活动**
-    step3: 手动记录的大致介绍可以前往[链接](https://shion.app/zh/guide/record#manual)
+    step1: 首先需要创建一个**计划**，然后在计划下创建**标签**，之后就可以开始**记录**
+    step2: 例如，创建一个**阅读**计划，**具体的书籍**是标签，记录的是**一次活动**
+    step3: 手动记录的一般介绍，请前往 [链接](https://shion.app/guide/record#manual)
   automatic:
-    step1: 通过添加指定软件，让shion进行监听其活动，其**鼠标**、**键盘**、**音频**活动都会被监听
-    step2: 如果觉得手动添加过于麻烦，点击`视图`-`设置`-`自动监听白名单`进行添加
-    step3: 如果你遇到了麻烦，可以前往[链接](https://shion.app/zh/guide/record#automatic)
+    step1: 通过添加指定软件，让 Shiom 监控其活动，其**鼠标**、**键盘**、**音频**活动都会被监控
+    step2: 如果觉得手动添加太麻烦，点击 `视图`-`设置`-`监听白名单` 添加
+    step3: 如果遇到问题，可以前往 [链接](https://shion.app/guide/record#automatic)
   dimension:
-    step1: 通过维度，你可以将**手动记录**和**自动记录**的数据自由归类，为其打上标记
-    step2: 比如创建一个**游戏**的维度来装下几个自动记录的软件
+    step1: 通过维度，可以自由分类**手动记录**和**自动记录**的数据并进行标记
+    step2: 例如，创建一个**游戏**维度来归类多个自动记录的软件
 report:
   select:
     title: 范围
-    week: 本周
-    month: 本月
-    year: 今年
-    custom: 自由选择
+    week: 周
+    month: 月
+    year: 年
+    custom: 自定义范围
   range:
     title: 自定义
   generate: 生成报表
-  tip: 当数据类别过多时，图表中只展示有限个数
+  tip: 数据类别过多时，图表中只显示有限数量
 reportChart:
   save: 保存
-  summary: shion总结报表
+  summary: Shiom 汇总报表
   title:
-    program: 监听
+    program: 程序
     plan: 计划
     label: 标签
-    domain: 浏览器访问
+    domain: 浏览器
     overview: 总览
-    visit: '{visit}次'
-  tagline: 定格生活中的瞬间🍂
+    visit: '{visit} 次访问'
+  tagline: 捕捉生活中的每一刻🍂
+importExport:
+  tip: 导入的数据将直接覆盖现有数据，请仅在迁移时使用 ⚠️
+  import: 导入
+  export: 导出
+  relaunch: 即将重新启动...
+  migrating: 正在检查数据库兼容性...
+  verify:
+    noMigration: 导入数据有问题，请在旧机器上重新导出数据
+    noDatabase: 未找到数据库文件 (data.db)，请确认选择的是正确的导出数据
+    version: 数据版本不匹配，源数据版本为 {source}，当前版本为 {version}
+

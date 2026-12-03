@@ -17,10 +17,10 @@ const { dragged, isGrid, toggleDrag } = layoutInject()
 
 const help = ref(false)
 
-const timerText = computed(() => route.fullPath == '/timer' ? text.value : `#${text.value}# ${time.value}`)
+const timerText = computed(() => route.path == '/timer' ? text.value : `#${text.value}# ${time.value}`)
 
 const page = computed(() => {
-  const path = route.fullPath
+  const path = route.path
   if (path == '/')
     return 'chart'
   else if (path == '/timeline')
@@ -53,14 +53,17 @@ function openHelpDialog() {
   <div v-show="xs" id="status-bar-xs" px-4 flex h-full items-center relative />
   <div v-show="sm" px-4 flex items-center space-x-1>
     <div flex-1 />
+    <!-- 帮助按钮 -->
     <status-bar-button
       :tooltip="$t(`statusBar.help.tooltip.${page}`)" :text="$t('statusBar.help.text')"
       icon="i-mdi:help" @click="openHelpDialog"
     />
+    <!-- 更新提示 -->
     <status-bar-button
       v-if="needUpdate" :tooltip="$t('statusBar.update.tooltip')" :text="$t('statusBar.update.text')"
       icon="i-mdi:new-box" color="info" variant="flat" @click="update"
     />
+    <!-- 历史同步进度 -->
     <status-bar-button v-if="requesting" :tooltip="$t('statusBar.timeline.history.tooltip')">
       <div flex items-center space-x-1>
         <div>{{ $t('statusBar.timeline.history.text') }}</div>
@@ -69,17 +72,23 @@ function openHelpDialog() {
         </div>
       </div>
     </status-bar-button>
+
+    <!-- teleport 目标：各页面的状态栏工具会传送到这里 -->
     <div id="status-bar-sm" flex items-center />
+
+    <!-- 计时器状态 -->
     <status-bar-button
       v-if="running" :tooltip="$t('statusBar.timer')" :text="timerText" icon="i-mdi:timer-outline"
       @click="navigateTimer"
     />
+    <!-- 拖拽锁定（总览页面） -->
     <status-bar-button
       v-if="isGrid"
       :tooltip="dragged ? $t('statusBar.drag.tooltip.lock') : $t('statusBar.drag.tooltip.unlock')"
       :text="$t('statusBar.drag.text')" :icon="dragged ? 'i-mdi:lock-open-variant-outline' : 'i-mdi:lock-outline'"
       @click="() => toggleDrag()"
     />
+    <!-- 刷新 -->
     <status-bar-button
       v-if="registered" :tooltip="$t('statusBar.refresh.tooltip')" :text="$t('statusBar.refresh.text')"
       :loading="loading" icon="i-mdi:refresh" loader-icon="i-mdi:refresh animate-spin animate-duration-300"

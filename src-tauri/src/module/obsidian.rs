@@ -65,7 +65,15 @@ where
 
             let FileMetadata { created, updated } =
                 get_metadata(&path, created_key.clone(), updated_key.clone())?;
-            if created > start && created < end {
+            // 检查创建时间或修改时间在范围内
+            let in_range = (created > start && created < end) || (updated > start && updated < end);
+            
+            // 调试日志
+            if updated > start && updated < end {
+                println!("[Obsidian] File modified in range: {:?}, created: {}, updated: {}, start: {}, end: {}", path, created, updated, start, end);
+            }
+            
+            if in_range {
                 let name = file_stem(&path)?;
                 let path = path_to_string(path)?;
                 let current_group_id = text_to_hash(group.clone());

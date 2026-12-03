@@ -13,6 +13,10 @@ export interface TimeLineNode {
   children?: TimeLineNodeItem[]
   type: 'note' | 'activity' | 'history' | 'remark' | 'moment'
   raw: SelectNote | SelectActivity | SelectHistory | SelectRemark | ObsidianNote
+  // 合并显示时的多个标题（用于同一软件连续不同标题的情况）
+  titles?: string[]
+  // 合并显示时每个标题对应的 URL（用于浏览器 Activity 点击跳转）
+  urls?: (string | null)[]
 }
 
 export interface TimeLineNodeItem {

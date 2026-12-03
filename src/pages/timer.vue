@@ -1,4 +1,8 @@
 <script setup lang="ts">
+defineOptions({
+  name: 'timer',
+})
+
 const store = useTimerStore()
 
 const { success } = useNotify()

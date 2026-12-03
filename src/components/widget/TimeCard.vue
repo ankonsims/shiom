@@ -20,7 +20,7 @@ const { formatHHmmss } = useDateFns()
 </script>
 
 <template>
-  <grid-card v-model:selected="selectedVModel" :title="props.title">
+  <grid-card v-model:selected="selectedVModel" :title="props.title" @edit="$emit('update', $props.id)" @remove="$emit('remove', $props.id)">
     <template v-if="$props.prependImgUrl" #prepend>
       <img :src="$props.prependImgUrl" width="32" height="32">
     </template>

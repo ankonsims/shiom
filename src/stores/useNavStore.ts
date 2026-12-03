@@ -43,25 +43,25 @@ export const useNavStore = defineStore('nav', () => {
       key: 'collection',
       children: [
         {
+          icon: 'i-mdi:eye-outline',
+          activeIcon: 'i-mdi:eye',
+          name: t('nav.monitor'),
+          to: '/collection/monitor',
+          key: 'monitor',
+        },
+        {
           icon: 'i-mdi:sitemap-outline',
           activeIcon: 'i-mdi:sitemap',
-          name: t('nav.plan'),
+          name: `${t('nav.plan')} (beta)`,
           to: '/collection/plan',
           key: 'plan',
         },
         {
           icon: 'i-mdi:label-variant-outline',
           activeIcon: 'i-mdi:label-variant',
-          name: t('nav.label'),
+          name: `${t('nav.label')} (beta)`,
           to: '/collection/label',
           key: 'label',
-        },
-        {
-          icon: 'i-mdi:eye-outline',
-          activeIcon: 'i-mdi:eye',
-          name: t('nav.monitor'),
-          to: '/collection/monitor',
-          key: 'monitor',
         },
         // {
         //   icon: 'i-mdi:cloud-outline',
@@ -73,7 +73,7 @@ export const useNavStore = defineStore('nav', () => {
         {
           icon: 'i-mdi:shape-outline',
           activeIcon: 'i-mdi:shape',
-          name: t('nav.dimension'),
+          name: `${t('nav.dimension')} (beta)`,
           to: '/collection/dimension',
           key: 'dimension',
         },

@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-set-watcher-timeout"
+description = "Enables the set_watcher_timeout command without any pre-configured scope."
+commands.allow = ["set_watcher_timeout"]
+
+[[permission]]
+identifier = "deny-set-watcher-timeout"
+description = "Denies the set_watcher_timeout command without any pre-configured scope."
+commands.deny = ["set_watcher_timeout"]

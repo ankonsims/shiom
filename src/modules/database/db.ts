@@ -82,8 +82,10 @@ function transformResult(constructor, obj) {
     Object.assign(obj, __transform.get(obj))
 
   for (const key in __transform.relation) {
-    obj[key] = JSON.parse(obj[key])
-    transformResult(__transform.relation[key], obj[key])
+    if (obj[key] != null) {
+      obj[key] = JSON.parse(obj[key])
+      transformResult(__transform.relation[key], obj[key])
+    }
   }
 
   return obj
@@ -174,6 +176,15 @@ function createKyselyDatabase<D, U extends Record<string, object>>(executor: Dat
     async execute(sql: string) {
       try {
         return await this._executor.execute(sql)
+      }
+      catch (error) {
+        throw this._executor.handleError(error)
+      }
+    }
+
+    async select<T = unknown[]>(sql: string): Promise<T> {
+      try {
+        return await this._executor.select<T>(sql)
       }
       catch (error) {
         throw this._executor.handleError(error)

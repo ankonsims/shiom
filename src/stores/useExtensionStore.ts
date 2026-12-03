@@ -1,4 +1,4 @@
-import { Store } from '@tauri-apps/plugin-store'
+import { LazyStore } from '@tauri-apps/plugin-store'
 import mergeOptions from 'merge-options'
 
 interface Config {
@@ -16,7 +16,7 @@ interface Config {
 const PATH = 'extension.json'
 
 export const useExtensionStore = defineStore('extension', () => {
-  const store = new Store(PATH)
+  const store = new LazyStore(PATH)
   const defaultConfig = {
     dandanplay: {
       port: 0,
@@ -32,6 +32,7 @@ export const useExtensionStore = defineStore('extension', () => {
   const ready = ref(false)
 
   async function init() {
+    await store.init()
     const len = await store.length()
     if (len == 0)
       await create(defaultConfig)
