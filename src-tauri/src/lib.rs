@@ -368,14 +368,14 @@ pub fn run() {
         let old_server_port = *SERVER_PORT.lock().unwrap();
         let client = reqwest::Client::builder().build()?;
         let _ = client
-            .post(format!("http://localhost:{}/api/stop", old_server_port))
+            .post(format!("http://127.0.0.1:{}/api/stop", old_server_port))
             .send()
             .await;
         start_server(&app_handle, server_port);
 
         let client = reqwest::Client::builder().build()?;
         let res = client
-            .get(format!("http://localhost:{}/api/ping", server_port))
+            .get(format!("http://127.0.0.1:{}/api/ping", server_port))
             .timeout(Duration::from_secs(5))
             .send()
             .await?;
@@ -386,7 +386,7 @@ pub fn run() {
     #[tauri::command]
     async fn is_api_service_active() -> Result<bool> {
         let old_server_port = *SERVER_PORT.lock().unwrap();
-        let res = reqwest::get(format!("http://localhost:{}/api/ping", old_server_port))
+        let res = reqwest::get(format!("http://127.0.0.1:{}/api/ping", old_server_port))
             .await?
             .status();
         Ok(res == StatusCode::OK)

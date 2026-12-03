@@ -6,9 +6,8 @@ use actix_web::{
     middleware::{self, from_fn},
     web, App, HttpServer,
 };
-use dotenv_codegen::dotenv;
 use lazy_static::lazy_static;
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 
 mod error;
 mod handler;
@@ -32,7 +31,7 @@ pub struct AppState {
 
 #[actix_web::main]
 pub async fn init(app: AppHandle, port: u16) -> std::io::Result<()> {
-    let secret = dotenv!("JWT_SECRET").to_string();
+    let secret = load_or_create_secret(&app);
 
     let tauri_app = web::Data::new(AppState {
         app: Mutex::new(app),
@@ -72,12 +71,46 @@ pub async fn init(app: AppHandle, port: u16) -> std::io::Result<()> {
         }
     })
     .disable_signals()
-    .bind(("0.0.0.0", port))?
+    // Only listen on loopback (IPv4 + IPv6 when available). The API exposes the
+    // current VS Code workspace and a stop endpoint, so it must not be reachable
+    // from other machines on the network.
+    .bind(("localhost", port))?
     .run();
 
     stop_handle.register(server.handle());
 
     server.await
+}
+
+/// Per-installation JWT secret, generated once and stored in the app config dir.
+/// Replaces the old compile-time `JWT_SECRET` from `.env`, which baked the same
+/// secret into every binary and made a local `.env` mandatory for building.
+fn load_or_create_secret(app: &AppHandle) -> String {
+    let path = app
+        .path()
+        .app_config_dir()
+        .ok()
+        .map(|dir| dir.join("api-secret"));
+    if let Some(path) = &path {
+        if let Ok(existing) = std::fs::read_to_string(path) {
+            let existing = existing.trim().to_string();
+            if existing.len() >= 32 {
+                return existing;
+            }
+        }
+    }
+    let mut bytes = [0u8; 32];
+    getrandom::getrandom(&mut bytes).expect("failed to generate API secret");
+    let secret: String = bytes.iter().map(|b| format!("{:02x}", b)).collect();
+    if let Some(path) = &path {
+        if let Some(dir) = path.parent() {
+            let _ = std::fs::create_dir_all(dir);
+        }
+        if let Err(e) = std::fs::write(path, &secret) {
+            log::warn!("failed to persist API secret: {}", e);
+        }
+    }
+    secret
 }
 
 #[derive(Default)]
