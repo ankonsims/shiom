@@ -32,7 +32,7 @@ const stepsZh = [
 
 **让我们先开始吧！** 🎯
 
-哦对了，有任何 bug 和改进意见，欢迎到 GitHub（ankonsims/shiom）提 issue 🐛,
+哦对了，有任何 bug 和改进意见，欢迎到 GitHub（ankonsims/shiom）提 issue 🐛`,
   },
   {
     title: '📖 再啰嗦一会',
