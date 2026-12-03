@@ -1,6 +1,6 @@
 [package]
 name = "shiom"
-version = "0.15.9"
+version = "0.16.0"
 authors = ["hanaTsuk1", "SHIOM contributors"]
 license = "GPL-3.0-only"
 repository = "https://github.com/ankonsims/shiom"

@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-04
+
+First public release. Repository: https://github.com/ankonsims/shiom
+
+### Added
+
+- **Update check**: reads GitHub Releases and opens the download page when a new version exists; with "Check update" enabled, a launch-time check shows a status bar badge
+- **About dialog**: Help > About opens the About dialog again (version, links to this repository and upstream Shion); the welcome page has its own entry
+
+### Fixed
+
+- The published source missed the database migrations and the MATLAB startup script, so it did not compile
+- "Check for updates" always failed (the old feed belongs to upstream and is disabled)
+- Removed a rule that labelled any "ABC-123 title" window as a video site
+
+### Security and privacy
+
+- The local API listens on loopback only, so other devices on the network can no longer read the current VS Code workspace or stop the service
+- The API secret is generated per installation on first run; building no longer needs a `.env` file
+- No longer polls upstream shion.app announcements
+
 ## [0.15.8] - 2026-01-10
 
 ### Added
