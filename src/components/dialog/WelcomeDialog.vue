@@ -4,14 +4,16 @@ const props = defineProps<{
 }>()
 
 const { visible: visibleVModel } = useVModels(props)
+const { config } = storeToRefs(useConfigStore())
+const isZh = computed(() => config.value.locale === 'zh-CN')
 
 const currentStep = ref(1)
 const totalSteps = 3
 
-const steps = [
+const stepsZh = [
   {
     title: '🎉 欢迎来到 Shiom！',
-    content: `感谢来到 **Shiom** 的首轮内测！🥳
+    content: `感谢使用 **Shiom**！🥳
 
 **Shiom** 是一款时间追踪软件，全自动可视化地撰写您的电子记录日记！📝
 
@@ -30,8 +32,7 @@ const steps = [
 
 **让我们先开始吧！** 🎯
 
-哦对了，有任何的 bug 和改进意见请直接联系 Sim 本人 🐛
-（你大概率会遇到各种稀奇古怪的 bug）`,
+哦对了，有任何 bug 和改进意见，欢迎到 GitHub（ankonsims/shiom）提 issue 🐛,
   },
   {
     title: '📖 再啰嗦一会',
@@ -47,6 +48,35 @@ const steps = [
 **现在**和**过去**比未来更重要 💭`,
   },
 ]
+
+const stepsEn = [
+  {
+    title: '🎉 Welcome to SHIOM!',
+    content: `**SHIOM** is a time tracker that writes your computer diary automatically. 📝
+
+It is a fork of the open-source project Shion, whose original author has stopped maintaining it.
+
+🚀 The main change: time is tracked per **window**, not just per program.
+
+Shion knows you used Word; **SHIOM** knows which Word document. ✨
+
+Bugs and ideas are welcome as GitHub issues at ankonsims/shiom. 🐛`,
+  },
+  {
+    title: '📖 About the docs',
+    content: `The tutorial and the help links still point to Shion's documentation website. 📚
+
+SHIOM has changed quite a few things, but most of it still applies. 👍`,
+  },
+  {
+    title: '⏰ One more thing',
+    content: `**SHIOM** only records what **has happened** and what **is happening**. 📅
+
+Sometimes **now** and **the past** matter more than the future. 💭`,
+  },
+]
+
+const steps = computed(() => isZh.value ? stepsZh : stepsEn)
 
 function nextStep() {
   if (currentStep.value < totalSteps) {
@@ -71,7 +101,7 @@ watch(visibleVModel, (val) => {
 </script>
 
 <template>
-  <advanced-dialog v-model:visible="visibleVModel" title="欢迎" class="w-[90vw]! sm:w-[750px]!">
+  <advanced-dialog v-model:visible="visibleVModel" :title="isZh ? '欢迎' : 'Welcome'" class="w-[90vw]! sm:w-[750px]!">
     <v-card-text class="sm:max-h-[400px]" overflow-y-auto>
       <div class="text-center mb-4">
         <div class="text-xl font-bold">{{ steps[currentStep - 1].title }}</div>
@@ -81,11 +111,11 @@ watch(visibleVModel, (val) => {
     </v-card-text>
     <v-card-actions>
       <v-btn v-if="currentStep > 1" variant="text" @click="prevStep">
-        上一步
+        {{ isZh ? '上一步' : 'Back' }}
       </v-btn>
       <v-spacer />
       <v-btn color="primary" variant="flat" @click="nextStep">
-        {{ currentStep < totalSteps ? '下一步' : '开始使用' }}
+        {{ currentStep < totalSteps ? (isZh ? '下一步' : 'Next') : (isZh ? '开始使用' : 'Get started') }}
       </v-btn>
     </v-card-actions>
   </advanced-dialog>
