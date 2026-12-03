@@ -48,11 +48,13 @@ async function copyMatlabScript() {
 }
 
 async function cleanupBrowserHistory() {
-  if (config.value.browserHistoryRetentionDays === 0) return
+  const retentionDays = config.value.browserHistoryRetentionDays
+  if (!Number.isFinite(retentionDays) || retentionDays <= 0)
+    return
   
   cleaningHistory.value = true
   try {
-    const cutoffTime = Date.now() - config.value.browserHistoryRetentionDays * 24 * 60 * 60 * 1000
+    const cutoffTime = Date.now() - retentionDays * 24 * 60 * 60 * 1000
     const result = await invoke<{ historyDeleted: number; urlsCleared: number }>('cleanup_browser_history', { 
       cutoffTime 
     })

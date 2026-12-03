@@ -2576,7 +2576,9 @@ export const useActivityStore = defineStore('activity', () => {
   // 清理过期的浏览器历史记录
   async function cleanupExpiredBrowserHistory() {
     const retentionDays = config.value.browserHistoryRetentionDays
-    if (retentionDays === 0) return // 0 表示永久保留
+    // 0 表示永久保留；配置尚未加载时为 undefined，此时不能算出截止时间
+    if (!Number.isFinite(retentionDays) || retentionDays <= 0)
+      return
     
     const cutoffTime = Date.now() - retentionDays * 24 * 60 * 60 * 1000
     try {
@@ -2592,8 +2594,8 @@ export const useActivityStore = defineStore('activity', () => {
     }
   }
 
-  // 启动时执行一次清理
-  cleanupExpiredBrowserHistory()
+  // 启动时执行一次清理（等配置加载完，否则保留天数是 undefined）
+  whenever(() => configStore.ready, () => cleanupExpiredBrowserHistory(), { immediate: true, once: true })
 
   onAppSuspend(() => {
     matchTimer.destroy()
