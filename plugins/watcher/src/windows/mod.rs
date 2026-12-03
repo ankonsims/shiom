@@ -126,8 +126,16 @@ fn get_display_name(executable: &Path) -> anyhow::Result<String> {
             return Err(anyhow!("no file description"));
         }
 
-        let file_description = std::slice::from_raw_parts(file_description_ptr, len as usize - 1);
-        let file_description = String::from_utf16_lossy(file_description);
+        let file_description = std::slice::from_raw_parts(file_description_ptr, len as usize);
+        // Some executables (e.g. Zotero) report a length that runs past the
+        // terminator, which used to leak "\0\0,\f\u{1}Fil..." into the name.
+        let end = file_description
+            .iter()
+            .position(|&c| c == 0)
+            .unwrap_or(file_description.len());
+        let file_description = String::from_utf16_lossy(&file_description[..end])
+            .trim()
+            .to_string();
 
         Ok(file_description)
     }
