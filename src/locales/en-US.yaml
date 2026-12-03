@@ -461,7 +461,7 @@ widget:
     total: 'Total '
     today: 'Today '
     avg: 'Avg '
-    day: '/day'
+    day: day
   heatmap:
     timeRange: Time range
     timeRangeOptions:

@@ -365,7 +365,7 @@ const option = computed(() => {
       // 按整小时显示
       formatter: (value: number) => {
         const hours = Math.floor(value / 3600000)
-        return hours > 0 ? `${hours}小时` : ''
+        return hours > 0 ? formatHHmmss(hours * 3600000) : ''
       },
     },
     axisLine: {
