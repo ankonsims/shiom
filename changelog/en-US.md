@@ -16,6 +16,11 @@ First public release. Repository: https://github.com/ankonsims/shiom
 - The published source missed the database migrations and the MATLAB startup script, so it did not compile
 - "Check for updates" always failed (the old feed belongs to upstream and is disabled)
 - Removed a rule that labelled any "ABC-123 title" window as a video site
+- Timeline: a past day showed as empty when nothing happened between 00:00 and 02:00
+- Browser history auto-cleanup failed on startup because the config was not loaded yet
+- Some program names contained garbage characters (e.g. Zotero)
+- English UI: bar charts showed Chinese hour units and the summary read "//day"
+- Welcome dialog now has an English version and points feedback to GitHub issues
 
 ### Security and privacy
 
