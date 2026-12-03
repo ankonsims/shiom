@@ -437,34 +437,31 @@ async function handleRefresh(pullHistory = true) {
     initialEnd = Math.min(dayEnd, addHours(new Date(dayStart), CHUNK_HOURS * 2).getTime())
   }
   
-  // 重置已加载范围
-  loadedRange.value = { start: initialStart, end: initialEnd }
+  const loadRange = (start: number, end: number) => Promise.all([
+    db.note.select({ start, end }),
+    db.activity.select({ start, end }),
+    db.history.select({ start, end }),
+    getObsidianNoteList(start, end),
+  ])
 
   // 并行加载所有数据
-  const [
-    _dimensionLabelList,
-    _dimensionProgramList,
-    _noteList,
-    _activityList,
-    _historyList,
-    _momentList,
-  ] = await Promise.all([
+  const [_dimensionLabelList, _dimensionProgramList] = await Promise.all([
     db.dimensionLabel.select(),
     db.dimensionProgram.select(),
-    db.note.select({
-      start: initialStart,
-      end: initialEnd,
-    }),
-    db.activity.select({
-      start: initialStart,
-      end: initialEnd,
-    }),
-    db.history.select({
-      start: initialStart,
-      end: initialEnd,
-    }),
-    getObsidianNoteList(initialStart, initialEnd),
   ])
+  let [_noteList, _activityList, _historyList, _momentList] = await loadRange(initialStart, initialEnd)
+
+  // 初始分段里没有任何记录时（例如历史日期的 0-2 点），页面会显示为空，
+  // 也就没有可滚动的内容去触发 loadMore，当天其余数据永远加载不出来。此时直接加载全天。
+  const initialEmpty = !_noteList.length && !_activityList.length && !_historyList.length && !_momentList.length
+  if (initialEmpty && (initialStart > dayStart || initialEnd < dayEnd)) {
+    initialStart = dayStart
+    initialEnd = dayEnd
+    ;[_noteList, _activityList, _historyList, _momentList] = await loadRange(initialStart, initialEnd)
+  }
+
+  // 重置已加载范围
+  loadedRange.value = { start: initialStart, end: initialEnd }
 
   dimensionLabelList.value = _dimensionLabelList
   dimensionProgramList.value = _dimensionProgramList
