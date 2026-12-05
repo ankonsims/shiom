@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="./docs/logo.svg" width="112" height="112" alt="SHIOM logo">
+  <img src="./docs/images/banner.png" width="860" alt="SHIOM：不只记用了哪个软件，还记到网页、文档、项目">
 </p>
-
-<h1 align="center">SHIOM</h1>
 
 <p align="center">
   A Windows time tracker that records <b>which window</b> you spent time in, not just which app.<br>
